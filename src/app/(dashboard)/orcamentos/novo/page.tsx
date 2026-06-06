@@ -1,10 +1,14 @@
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { getClientesParaSelect } from '@/features/orcamentos/services/orcamentos.service'
+import { getProdutosOrcamentoParaSelect } from '@/features/orcamentos/services/produtos-orcamento.service'
 import { OrcamentoForm } from '@/features/orcamentos/components/OrcamentoForm'
 
 export default async function NovoOrcamentoPage() {
-  const { data: clientes } = await getClientesParaSelect()
+  const [{ data: clientes }, produtosOrcamento] = await Promise.all([
+    getClientesParaSelect(),
+    getProdutosOrcamentoParaSelect(),
+  ])
 
   return (
     <div className="p-8 max-w-3xl">
@@ -30,7 +34,7 @@ export default async function NovoOrcamentoPage() {
         </div>
       ) : (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <OrcamentoForm clientes={clientes} />
+          <OrcamentoForm clientes={clientes} produtosOrcamento={produtosOrcamento} />
         </div>
       )}
     </div>

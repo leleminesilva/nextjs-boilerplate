@@ -7,6 +7,11 @@ export type TipoClienteEnum = 'pessoa_fisica' | 'pessoa_juridica'
 
 export type OrcamentoStatus = 'rascunho' | 'enviado' | 'aprovado' | 'rejeitado' | 'cancelado'
 
+export type LancamentoTipo       = 'receita' | 'despesa'
+export type LancamentoStatus     = 'aberto'  | 'pago'    | 'cancelado'
+
+export type MovimentacaoTipo     = 'entrada' | 'saida'   | 'ajuste'
+
 export type CompromissoStatus = 'agendado' | 'concluido' | 'cancelado'
 
 // ── Enums (mirrors 000_create_enums.sql) ─────────────────────────────────────
@@ -81,6 +86,7 @@ export type Database = {
           cnpj: string
           telefone: string | null
           email: string | null
+          logo_url: string | null
           plano: PlanoEnum
           ativo: boolean
           created_at: string
@@ -93,6 +99,7 @@ export type Database = {
           cnpj: string
           telefone?: string | null
           email?: string | null
+          logo_url?: string | null
           plano?: PlanoEnum
           ativo?: boolean
           created_at?: string
@@ -105,6 +112,7 @@ export type Database = {
           cnpj?: string
           telefone?: string | null
           email?: string | null
+          logo_url?: string | null
           plano?: PlanoEnum
           ativo?: boolean
           updated_at?: string
@@ -238,9 +246,12 @@ export type Database = {
           numero: number
           status: OrcamentoStatus
           subtotal: number
+          instalacao: number
+          frete: number
           desconto: number
           total: number
           observacoes: string | null
+          validade_dias: number
           created_at: string
           updated_at: string
         }
@@ -252,9 +263,12 @@ export type Database = {
           numero?: number
           status?: OrcamentoStatus
           subtotal?: number
+          instalacao?: number
+          frete?: number
           desconto?: number
           total?: number
           observacoes?: string | null
+          validade_dias?: number
           created_at?: string
           updated_at?: string
         }
@@ -262,9 +276,12 @@ export type Database = {
           cliente_id?: string
           status?: OrcamentoStatus
           subtotal?: number
+          instalacao?: number
+          frete?: number
           desconto?: number
           total?: number
           observacoes?: string | null
+          validade_dias?: number
           updated_at?: string
         }
         Relationships: [
@@ -277,6 +294,153 @@ export type Database = {
           },
           {
             foreignKeyName: "orcamentos_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      movimentacoes_estoque: {
+        Row: {
+          id: string
+          empresa_id: string
+          produto_id: string
+          criado_por: string
+          tipo: MovimentacaoTipo
+          quantidade: number
+          observacao: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          produto_id: string
+          criado_por: string
+          tipo: MovimentacaoTipo
+          quantidade: number
+          observacao?: string | null
+          created_at?: string
+        }
+        Update: Record<string, never>
+        Relationships: [
+          {
+            foreignKeyName: "movimentacoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "produtos"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      produtos: {
+        Row: {
+          id: string
+          empresa_id: string
+          nome: string
+          descricao: string | null
+          unidade: string
+          estoque_atual: number
+          estoque_minimo: number
+          valor_custo: number
+          valor_venda: number
+          ativo: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          nome: string
+          descricao?: string | null
+          unidade?: string
+          estoque_atual?: number
+          estoque_minimo?: number
+          valor_custo?: number
+          valor_venda?: number
+          ativo?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          nome?: string
+          descricao?: string | null
+          unidade?: string
+          estoque_minimo?: number
+          valor_custo?: number
+          valor_venda?: number
+          ativo?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produtos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      lancamentos: {
+        Row: {
+          id: string
+          empresa_id: string
+          criado_por: string
+          tipo: LancamentoTipo
+          cliente_id: string | null
+          descricao: string
+          valor: number
+          vencimento: string
+          data_pagamento: string | null
+          status: LancamentoStatus
+          observacoes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          criado_por: string
+          tipo: LancamentoTipo
+          cliente_id?: string | null
+          descricao: string
+          valor: number
+          vencimento: string
+          data_pagamento?: string | null
+          status?: LancamentoStatus
+          observacoes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          tipo?: LancamentoTipo
+          cliente_id?: string | null
+          descricao?: string
+          valor?: number
+          vencimento?: string
+          data_pagamento?: string | null
+          status?: LancamentoStatus
+          observacoes?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lancamentos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lancamentos_cliente_id_fkey"
             columns: ["cliente_id"]
             isOneToOne: false
             referencedRelation: "clientes"
@@ -339,7 +503,12 @@ export type Database = {
           id: string
           empresa_id: string
           orcamento_id: string
+          produto_orcamento_id: string | null
           descricao: string
+          largura: number | null
+          altura: number | null
+          area: number | null
+          valor_m2: number | null
           quantidade: number
           valor_unitario: number
           total: number
@@ -349,14 +518,24 @@ export type Database = {
           id?: string
           empresa_id: string
           orcamento_id: string
+          produto_orcamento_id?: string | null
           descricao: string
+          largura?: number | null
+          altura?: number | null
+          area?: number | null
+          valor_m2?: number | null
           quantidade?: number
           valor_unitario?: number
           total?: number
           created_at?: string
         }
         Update: {
+          produto_orcamento_id?: string | null
           descricao?: string
+          largura?: number | null
+          altura?: number | null
+          area?: number | null
+          valor_m2?: number | null
           quantidade?: number
           valor_unitario?: number
           total?: number
@@ -367,6 +546,143 @@ export type Database = {
             columns: ["orcamento_id"]
             isOneToOne: false
             referencedRelation: "orcamentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orcamento_itens_produto_orcamento_id_fkey"
+            columns: ["produto_orcamento_id"]
+            isOneToOne: false
+            referencedRelation: "produtos_orcamento"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      ordens_servico: {
+        Row: {
+          id: string
+          empresa_id: string
+          numero: number
+          orcamento_id: string | null
+          cliente_id: string
+          status: string
+          data_instalacao: string | null
+          observacoes: string | null
+          concluida_por: string | null
+          concluida_em: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          numero?: number
+          orcamento_id?: string | null
+          cliente_id: string
+          status?: string
+          data_instalacao?: string | null
+          observacoes?: string | null
+          concluida_por?: string | null
+          concluida_em?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          status?: string
+          data_instalacao?: string | null
+          observacoes?: string | null
+          concluida_por?: string | null
+          concluida_em?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ordens_servico_itens: {
+        Row: {
+          id: string
+          ordem_servico_id: string
+          descricao: string
+          largura: number | null
+          altura: number | null
+          area: number | null
+          quantidade: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          ordem_servico_id: string
+          descricao: string
+          largura?: number | null
+          altura?: number | null
+          area?: number | null
+          quantidade?: number
+          created_at?: string
+        }
+        Update: {
+          descricao?: string
+          largura?: number | null
+          altura?: number | null
+          area?: number | null
+          quantidade?: number
+        }
+        Relationships: []
+      }
+      ordens_servico_materiais: {
+        Row: {
+          id: string
+          ordem_servico_id: string
+          produto_id: string
+          quantidade: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          ordem_servico_id: string
+          produto_id: string
+          quantidade: number
+          created_at?: string
+        }
+        Update: {
+          quantidade?: number
+        }
+        Relationships: []
+      }
+      produtos_orcamento: {
+        Row: {
+          id: string
+          empresa_id: string
+          nome: string
+          descricao: string | null
+          valor_m2: number
+          valor_minimo: number
+          ativo: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          nome: string
+          descricao?: string | null
+          valor_m2?: number
+          valor_minimo?: number
+          ativo?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          nome?: string
+          descricao?: string | null
+          valor_m2?: number
+          valor_minimo?: number
+          ativo?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produtos_orcamento_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
             referencedColumns: ["id"]
           }
         ]
@@ -448,4 +764,11 @@ export type ClienteRow = Database['public']['Tables']['clientes']['Row']
 export type EnderecoRow = Database['public']['Tables']['enderecos']['Row']
 export type OrcamentoRow = Database['public']['Tables']['orcamentos']['Row']
 export type OrcamentoItemRow = Database['public']['Tables']['orcamento_itens']['Row']
-export type CompromissoRow = Database['public']['Tables']['compromissos']['Row']
+export type CompromissoRow  = Database['public']['Tables']['compromissos']['Row']
+export type LancamentoRow       = Database['public']['Tables']['lancamentos']['Row']
+export type ProdutoRow              = Database['public']['Tables']['produtos']['Row']
+export type MovimentacaoRow         = Database['public']['Tables']['movimentacoes_estoque']['Row']
+export type ProdutoOrcamentoRow     = Database['public']['Tables']['produtos_orcamento']['Row']
+export type OrdemServicoRow         = Database['public']['Tables']['ordens_servico']['Row']
+export type OrdemServicoItemRow     = Database['public']['Tables']['ordens_servico_itens']['Row']
+export type OrdemServicoMaterialRow = Database['public']['Tables']['ordens_servico_materiais']['Row']

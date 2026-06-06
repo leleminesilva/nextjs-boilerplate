@@ -11,6 +11,7 @@ import {
   Package,
   Settings,
   LogOut,
+  ClipboardList,
 } from 'lucide-react'
 import { useProfile, signOut } from '@/features/auth'
 import { NAV_ITEMS } from './nav-items'
@@ -24,6 +25,7 @@ const ICONS = {
   CircleDollarSign,
   Package,
   Settings,
+  ClipboardList,
 } as const
 
 const CARGO_LABEL: Record<CargoEnum, string> = {

@@ -36,6 +36,12 @@ export const NAV_ITEMS: NavItem[] = [
     cargos: ['administrador', 'gestor', 'vendedor'],
   },
   {
+    label: 'Ordens de Serviço',
+    href: '/os',
+    icon: 'ClipboardList',
+    cargos: ['administrador', 'gestor', 'montador'],
+  },
+  {
     label: 'Agenda',
     href: '/agenda',
     icon: 'CalendarDays',
