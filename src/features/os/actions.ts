@@ -94,7 +94,7 @@ export async function atualizarStatusOS(
   if (status === 'agendada') {
     const { data: os } = await supabase
       .from('ordens_servico')
-      .select('equipe_id, data_instalacao')
+      .select('*')
       .eq('id', id)
       .single()
 
