@@ -9,15 +9,15 @@ import type { ActionResult, StatusOS } from './types'
 
 export async function converterOrcamentoEmOS(
   orcamentoId: string
-): Promise<ActionResult> {
+): Promise<void> {
   const supabase = await createClient()
 
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Não autenticado.' }
+  if (!user) throw new Error('Não autenticado.')
 
   const { data: perfil } = await supabase
     .from('usuarios').select('empresa_id').eq('id', user.id).single()
-  if (!perfil) return { error: 'Perfil não encontrado.' }
+  if (!perfil) throw new Error('Perfil não encontrado.')
 
   // Verificar duplicata
   const { data: osExistente } = await supabase
@@ -27,7 +27,7 @@ export async function converterOrcamentoEmOS(
     .maybeSingle()
 
   if (osExistente) {
-    return { error: 'Este orçamento já possui uma Ordem de Serviço.' }
+    throw new Error('Este orçamento já possui uma Ordem de Serviço.')
   }
 
   // Buscar orçamento com itens
@@ -37,9 +37,9 @@ export async function converterOrcamentoEmOS(
     .eq('id', orcamentoId)
     .single()
 
-  if (oErr || !orcamento) return { error: 'Orçamento não encontrado.' }
+  if (oErr || !orcamento) throw new Error('Orçamento não encontrado.')
   if (orcamento.status !== 'aprovado') {
-    return { error: 'Somente orçamentos aprovados podem ser convertidos em OS.' }
+    throw new Error('Somente orçamentos aprovados podem ser convertidos em OS.')
   }
 
   // Criar OS
@@ -55,7 +55,7 @@ export async function converterOrcamentoEmOS(
     .select('id')
     .single()
 
-  if (osErr || !novaOS) return { error: 'Erro ao criar Ordem de Serviço.' }
+  if (osErr || !novaOS) throw new Error('Erro ao criar Ordem de Serviço.')
 
   // Copiar itens
   const itensOrcamento = (orcamento as Record<string, unknown>).orcamento_itens as {
@@ -76,7 +76,7 @@ export async function converterOrcamentoEmOS(
       quantidade:       Math.round(i.quantidade) || 1,
     }))
     const { error: iErr } = await supabase.from('ordens_servico_itens').insert(itensOS)
-    if (iErr) return { error: 'OS criada, mas houve erro ao copiar itens.' }
+    if (iErr) throw new Error('OS criada, mas houve erro ao copiar itens.')
   }
 
   revalidatePath('/os')
@@ -90,6 +90,18 @@ export async function atualizarStatusOS(
   status: StatusOS
 ): Promise<ActionResult> {
   const supabase = await createClient()
+
+  if (status === 'agendada') {
+    const { data: os } = await supabase
+      .from('ordens_servico')
+      .select('equipe_id, data_instalacao')
+      .eq('id', id)
+      .single()
+
+    if (!os?.equipe_id || !os?.data_instalacao) {
+      return { error: 'Defina equipe e data de instalação antes de agendar.' }
+    }
+  }
 
   const { error } = await supabase
     .from('ordens_servico')
@@ -119,7 +131,7 @@ export async function concluirOS(id: string): Promise<ActionResult> {
   if (error) {
     const msg = error.message ?? ''
     if (msg.includes('Estoque insuficiente')) {
-      const clean = msg.replace(/^.*?EXCEPTION:\s*/i, '').replace(/\s*DETAIL:.*$/s, '')
+      const clean = msg.replace(/^.*?EXCEPTION:\s*/i, '').replace(/\s*DETAIL:[\s\S]*$/, '')
       return { error: clean }
     }
     if (msg.includes('pronta_para_saida')) {
