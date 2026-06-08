@@ -557,6 +557,115 @@ export type Database = {
           }
         ]
       }
+      pendencias: {
+        Row: {
+          id: string
+          empresa_id: string
+          tipo: string
+          titulo: string
+          descricao: string | null
+          referencia_id: string | null
+          resolvida: boolean
+          resolvida_por: string | null
+          resolvida_em: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          tipo: string
+          titulo: string
+          descricao?: string | null
+          referencia_id?: string | null
+          resolvida?: boolean
+          resolvida_por?: string | null
+          resolvida_em?: string | null
+          created_at?: string
+        }
+        Update: {
+          tipo?: string
+          titulo?: string
+          descricao?: string | null
+          referencia_id?: string | null
+          resolvida?: boolean
+          resolvida_por?: string | null
+          resolvida_em?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pendencias_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      equipes: {
+        Row: {
+          id: string
+          empresa_id: string
+          nome: string
+          ativo: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          nome: string
+          ativo?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          nome?: string
+          ativo?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "equipes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      equipes_membros: {
+        Row: {
+          id: string
+          empresa_id: string
+          equipe_id: string
+          usuario_id: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          equipe_id: string
+          usuario_id: string
+          created_at?: string
+        }
+        Update: Record<string, never>
+        Relationships: [
+          {
+            foreignKeyName: "equipes_membros_equipe_id_fkey"
+            columns: ["equipe_id"]
+            isOneToOne: false
+            referencedRelation: "equipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "equipes_membros_usuario_id_fkey"
+            columns: ["usuario_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       ordens_servico: {
         Row: {
           id: string
@@ -566,6 +675,9 @@ export type Database = {
           cliente_id: string
           status: string
           data_instalacao: string | null
+          hora_inicio: string | null
+          hora_fim: string | null
+          equipe_id: string | null
           observacoes: string | null
           concluida_por: string | null
           concluida_em: string | null
@@ -580,6 +692,9 @@ export type Database = {
           cliente_id: string
           status?: string
           data_instalacao?: string | null
+          hora_inicio?: string | null
+          hora_fim?: string | null
+          equipe_id?: string | null
           observacoes?: string | null
           concluida_por?: string | null
           concluida_em?: string | null
@@ -589,6 +704,9 @@ export type Database = {
         Update: {
           status?: string
           data_instalacao?: string | null
+          hora_inicio?: string | null
+          hora_fim?: string | null
+          equipe_id?: string | null
           observacoes?: string | null
           concluida_por?: string | null
           concluida_em?: string | null
@@ -687,6 +805,93 @@ export type Database = {
           }
         ]
       }
+      pedidos_fabrica: {
+        Row: {
+          id: string
+          empresa_id: string
+          numero: number
+          ordem_servico_id: string
+          fornecedor: string
+          status: string
+          observacoes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          numero: number
+          ordem_servico_id: string
+          fornecedor: string
+          status?: string
+          observacoes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          fornecedor?: string
+          status?: string
+          observacoes?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_fabrica_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pedidos_fabrica_ordem_servico_id_fkey"
+            columns: ["ordem_servico_id"]
+            isOneToOne: false
+            referencedRelation: "ordens_servico"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      pedidos_fabrica_itens: {
+        Row: {
+          id: string
+          pedido_id: string
+          descricao: string
+          largura: number | null
+          altura: number | null
+          area: number | null
+          quantidade: number
+          observacoes: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          pedido_id: string
+          descricao: string
+          largura?: number | null
+          altura?: number | null
+          area?: number | null
+          quantidade?: number
+          observacoes?: string | null
+          created_at?: string
+        }
+        Update: {
+          descricao?: string
+          largura?: number | null
+          altura?: number | null
+          area?: number | null
+          quantidade?: number
+          observacoes?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_fabrica_itens_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "pedidos_fabrica"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       usuarios: {
         Row: {
           id: string
@@ -741,6 +946,24 @@ export type Database = {
         Args: Record<string, never>
         Returns: undefined
       }
+      next_pedido_fabrica_numero: {
+        Args: { p_empresa_id: string }
+        Returns: number
+      }
+      verificar_conflito_equipe: {
+        Args: {
+          p_equipe_id: string
+          p_data: string
+          p_inicio: string
+          p_fim: string
+          p_os_id?: string
+        }
+        Returns: Array<{ os_id: string; numero: number; hora_inicio: string; hora_fim: string }>
+      }
+      concluir_os: {
+        Args: { p_os_id: string; p_user_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       cargo_enum: CargoEnum
@@ -772,3 +995,8 @@ export type ProdutoOrcamentoRow     = Database['public']['Tables']['produtos_orc
 export type OrdemServicoRow         = Database['public']['Tables']['ordens_servico']['Row']
 export type OrdemServicoItemRow     = Database['public']['Tables']['ordens_servico_itens']['Row']
 export type OrdemServicoMaterialRow = Database['public']['Tables']['ordens_servico_materiais']['Row']
+export type EquipeRow               = Database['public']['Tables']['equipes']['Row']
+export type EquipeMembroRow         = Database['public']['Tables']['equipes_membros']['Row']
+export type PendenciaRow            = Database['public']['Tables']['pendencias']['Row']
+export type PedidoFabricaRow        = Database['public']['Tables']['pedidos_fabrica']['Row']
+export type PedidoFabricaItemRow    = Database['public']['Tables']['pedidos_fabrica_itens']['Row']

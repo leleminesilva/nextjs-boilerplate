@@ -44,8 +44,20 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Agenda',
     href: '/agenda',
-    icon: 'CalendarDays',
-    cargos: ['administrador', 'gestor', 'vendedor', 'montador'],
+    icon: 'Calendar',
+    cargos: ['administrador', 'gestor', 'montador'],
+  },
+  {
+    label: 'Pendências',
+    href: '/pendencias',
+    icon: 'Bell',
+    cargos: ['administrador', 'gestor', 'montador', 'estoquista', 'vendedor'],
+  },
+  {
+    label: 'Pedidos Fábrica',
+    href: '/pedidos-fabrica',
+    icon: 'Factory',
+    cargos: ['administrador', 'gestor', 'estoquista'],
   },
   {
     label: 'Financeiro',

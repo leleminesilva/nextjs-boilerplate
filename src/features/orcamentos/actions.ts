@@ -157,8 +157,37 @@ export async function atualizarStatus(
 
   if (error) return { error: 'Erro ao atualizar status.' }
 
+  if (status === 'aprovado') {
+    const { data: orc } = await supabase
+      .from('orcamentos')
+      .select('numero, empresa_id')
+      .eq('id', id)
+      .single()
+
+    if (orc) {
+      const { count } = await supabase
+        .from('pendencias')
+        .select('*', { count: 'exact', head: true })
+        .eq('referencia_id', id)
+        .eq('resolvida', false)
+
+      if ((count ?? 0) === 0) {
+        const numero = String(orc.numero).padStart(6, '0')
+        await supabase.from('pendencias').insert({
+          empresa_id:   orc.empresa_id,
+          tipo:         'orcamento_aprovado',
+          titulo:       `Orçamento #${numero} aprovado`,
+          descricao:    'Aguardando continuidade operacional.',
+          referencia_id: id,
+        })
+      }
+    }
+  }
+
   revalidatePath('/orcamentos')
   revalidatePath(`/orcamentos/${id}`)
+  revalidatePath('/dashboard')
+  revalidatePath('/pendencias')
   return { success: true, id }
 }
 

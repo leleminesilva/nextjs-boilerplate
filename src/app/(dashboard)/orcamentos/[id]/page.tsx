@@ -68,7 +68,7 @@ export default async function OrcamentoDetalhePage({ params }: Props) {
           <div className="flex items-center gap-3">
             <BotaoPDF orcamentoId={id} />
             {orcamento.status === 'aprovado' && !osVinculada.data && (
-              <form action={converterOrcamentoEmOS.bind(null, id)}>
+              <form action={converterOrcamentoEmOS.bind(null, id) as unknown as (fd: FormData) => void}>
                 <button
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"

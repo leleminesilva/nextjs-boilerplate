@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import type { DashboardClientesData, DashboardOrcamentosData, DashboardAgendaData } from '../types'
+import type { DashboardClientesData, DashboardOrcamentosData, DashboardAgendaData, DashboardOperacionalData } from '../types'
 import type { CompromissoComCliente } from '@/features/agenda/types'
 
 export async function getDashboardClientes(): Promise<DashboardClientesData> {
@@ -56,5 +56,45 @@ export async function getDashboardAgenda(): Promise<DashboardAgendaData> {
     }
   } catch {
     return { total: 0, compromissos: [] }
+  }
+}
+
+export async function getDashboardOperacional(): Promise<DashboardOperacionalData> {
+  try {
+    const supabase = await createClient()
+    const now  = new Date()
+    const hoje = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+
+    const ama = new Date(now)
+    ama.setDate(ama.getDate() + 1)
+    const amanha = `${ama.getFullYear()}-${String(ama.getMonth() + 1).padStart(2, '0')}-${String(ama.getDate()).padStart(2, '0')}`
+
+    const mesInicio = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`
+    const mesFim    = new Date(now.getFullYear(), now.getMonth() + 1, 0)
+    const mesFimStr = `${mesFim.getFullYear()}-${String(mesFim.getMonth() + 1).padStart(2, '0')}-${String(mesFim.getDate()).padStart(2, '0')}`
+
+    const [
+      { count: instHoje },
+      { count: instAmanha },
+      { count: osAtrasadas },
+      { count: osConcluidas },
+      { count: osEmExecucao },
+    ] = await Promise.all([
+      supabase.from('ordens_servico').select('*', { count: 'exact', head: true }).eq('data_instalacao', hoje).not('status', 'in', '("concluida","cancelada")'),
+      supabase.from('ordens_servico').select('*', { count: 'exact', head: true }).eq('data_instalacao', amanha).not('status', 'in', '("concluida","cancelada")'),
+      supabase.from('ordens_servico').select('*', { count: 'exact', head: true }).lt('data_instalacao', hoje).not('status', 'in', '("concluida","cancelada")'),
+      supabase.from('ordens_servico').select('*', { count: 'exact', head: true }).eq('status', 'concluida').gte('concluida_em', `${mesInicio}T00:00:00`).lte('concluida_em', `${mesFimStr}T23:59:59`),
+      supabase.from('ordens_servico').select('*', { count: 'exact', head: true }).in('status', ['em_execucao', 'pronta_para_saida']),
+    ])
+
+    return {
+      instalacoes_hoje:      instHoje      ?? 0,
+      instalacoes_amanha:    instAmanha    ?? 0,
+      os_atrasadas:          osAtrasadas   ?? 0,
+      os_concluidas_mes:     osConcluidas  ?? 0,
+      os_em_execucao_hoje:   osEmExecucao  ?? 0,
+    }
+  } catch {
+    return { instalacoes_hoje: 0, instalacoes_amanha: 0, os_atrasadas: 0, os_concluidas_mes: 0, os_em_execucao_hoje: 0 }
   }
 }

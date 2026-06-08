@@ -1,12 +1,19 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, MapPin, Factory } from 'lucide-react'
 import { getOrdemServico } from '@/features/os/services/os.service'
 import { getProdutosParaSelect } from '@/features/estoque/services/estoque.service'
+import { getEquipesParaSelect } from '@/features/agenda/services/agenda.service'
+import { getPedidosPorOS } from '@/features/pedidos-fabrica/services/pedidos-fabrica.service'
 import { OSStatusBadge } from '@/features/os/components/OSStatusBadge'
 import { OSStatusPanel } from '@/features/os/components/OSStatusPanel'
 import { MaterialSection } from '@/features/os/components/MaterialSection'
+import { AgendamentoSection } from '@/features/agenda/components/AgendamentoSection'
+import { GerarPedidoForm } from '@/features/pedidos-fabrica/components/GerarPedidoForm'
+import { BotaoPDFPedido } from '@/features/pedidos-fabrica/components/BotaoPDFPedido'
+import { STATUS_PEDIDO_LABEL, STATUS_PEDIDO_COLOR } from '@/features/pedidos-fabrica/types'
 import type { StatusOS, OrdemServicoMaterialComProduto } from '@/features/os/types'
+import type { StatusPedidoFabrica, PedidoComItens } from '@/features/pedidos-fabrica/types'
 import type { EnderecoRow } from '@/types/supabase'
 
 interface Props {
@@ -30,12 +37,25 @@ function fmtNum(v: number | null) {
   return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
+function buildMapsUrl(endereco: EnderecoRow): string {
+  const partes = [
+    endereco.logradouro,
+    endereco.numero,
+    endereco.bairro,
+    endereco.cidade,
+    endereco.estado,
+  ].filter(Boolean).join(', ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(partes)}`
+}
+
 export default async function OrdemServicoDetalhePage({ params }: Props) {
   const { id } = await params
 
-  const [os, { data: produtos }] = await Promise.all([
+  const [os, { data: produtos }, equipes, pedidos] = await Promise.all([
     getOrdemServico(id),
     getProdutosParaSelect(),
+    getEquipesParaSelect(),
+    getPedidosPorOS(id),
   ])
 
   if (!os) notFound()
@@ -100,6 +120,17 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
                 {endereco.cidade}/{endereco.estado}
                 {endereco.cep ? ` — ${endereco.cep}` : ''}
               </p>
+              <div className="pt-2">
+                <a
+                  href={buildMapsUrl(endereco)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800 hover:underline transition-colors"
+                >
+                  <MapPin size={13} />
+                  Abrir rota no Google Maps
+                </a>
+              </div>
             </div>
           )}
         </div>
@@ -113,6 +144,15 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
               {fmtData(os.data_instalacao) ?? 'Não agendada'}
             </span>
           </div>
+          {os.hora_inicio && (
+            <div className="flex items-baseline gap-2">
+              <span className="text-sm text-gray-500">Horário:</span>
+              <span className="text-sm font-medium text-gray-900">
+                {os.hora_inicio.slice(0, 5)}
+                {os.hora_fim ? `–${os.hora_fim.slice(0, 5)}` : ''}
+              </span>
+            </div>
+          )}
           <div className="flex items-baseline gap-2">
             <span className="text-sm text-gray-500">Status:</span>
             <OSStatusBadge status={status} size="sm" />
@@ -157,6 +197,55 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
       {!isEncerrada && (
         <OSStatusPanel osId={id} currentStatus={status} />
       )}
+
+      {/* Agendamento */}
+      <AgendamentoSection
+        osId={id}
+        status={status}
+        dataInstalacao={os.data_instalacao}
+        horaInicio={os.hora_inicio ?? null}
+        horaFim={os.hora_fim ?? null}
+        equipeId={os.equipe_id ?? null}
+        equipes={equipes}
+      />
+
+      {/* Pedidos para Fábrica */}
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+          <Factory size={16} className="text-amber-600" />
+          <h2 className="text-sm font-semibold text-gray-900">
+            Pedidos para Fábrica ({pedidos.length})
+          </h2>
+        </div>
+
+        {pedidos.length > 0 && (
+          <div className="divide-y divide-gray-100">
+            {pedidos.map((p: PedidoComItens) => (
+              <div key={p.id} className="flex items-center justify-between px-5 py-3">
+                <div>
+                  <Link href={`/pedidos-fabrica/${p.id}`} className="font-mono font-medium text-amber-700 hover:underline text-sm">
+                    #{String(p.numero).padStart(6, '0')}
+                  </Link>
+                  <span className="mx-2 text-gray-400">·</span>
+                  <span className="text-sm text-gray-600">{p.fornecedor}</span>
+                  <span className="ml-3">
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_PEDIDO_COLOR[p.status as StatusPedidoFabrica]}`}>
+                      {STATUS_PEDIDO_LABEL[p.status as StatusPedidoFabrica]}
+                    </span>
+                  </span>
+                </div>
+                <BotaoPDFPedido pedidoId={p.id} />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!isEncerrada && (
+          <div className="px-5 py-4 border-t border-gray-100 bg-gray-50">
+            <GerarPedidoForm osId={id} />
+          </div>
+        )}
+      </div>
 
       {/* Materiais */}
       <MaterialSection

@@ -6,12 +6,14 @@ import {
   LayoutDashboard,
   Users,
   FileText,
-  CalendarDays,
+  Calendar,
   CircleDollarSign,
   Package,
   Settings,
   LogOut,
   ClipboardList,
+  Bell,
+  Factory,
 } from 'lucide-react'
 import { useProfile, signOut } from '@/features/auth'
 import { NAV_ITEMS } from './nav-items'
@@ -21,11 +23,13 @@ const ICONS = {
   LayoutDashboard,
   Users,
   FileText,
-  CalendarDays,
+  Calendar,
   CircleDollarSign,
   Package,
   Settings,
   ClipboardList,
+  Bell,
+  Factory,
 } as const
 
 const CARGO_LABEL: Record<CargoEnum, string> = {
@@ -37,7 +41,7 @@ const CARGO_LABEL: Record<CargoEnum, string> = {
   financeiro: 'Financeiro',
 }
 
-export function Sidebar() {
+export function Sidebar({ pendenciasCount = 0 }: { pendenciasCount?: number }) {
   const pathname = usePathname()
   const router = useRouter()
   const profile = useProfile()
@@ -80,6 +84,11 @@ export function Sidebar() {
             >
               <Icon size={18} strokeWidth={1.75} />
               {item.label}
+              {item.href === '/pendencias' && pendenciasCount > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-1.5 py-0.5 text-xs text-white leading-none">
+                  {pendenciasCount}
+                </span>
+              )}
             </Link>
           )
         })}

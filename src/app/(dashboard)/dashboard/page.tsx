@@ -12,17 +12,29 @@ import {
   AlertTriangle,
   DollarSign,
   CheckCircle2,
+  ClipboardList,
+  CalendarCheck,
+  CalendarClock,
+  Wrench,
+  Factory,
+  Send,
+  Hammer,
+  PackageCheck,
 } from 'lucide-react'
 import { StatCard, StatCardSkeleton } from '@/components/ui/StatCard'
 import {
   getDashboardClientes,
   getDashboardOrcamentos,
   getDashboardAgenda,
+  getDashboardOperacional,
 } from '@/features/dashboard/services/dashboard.service'
 import { getFluxoCaixa } from '@/features/financeiro/services/financeiro.service'
 import { getEstoqueDashboard } from '@/features/estoque/services/estoque.service'
 import { STATUS_LABEL, STATUS_COLOR } from '@/features/agenda/types'
 import type { CompromissoStatus } from '@/features/agenda/types'
+import { getPendenciasAbertas } from '@/features/pendencias'
+import { PendenciasSection } from '@/features/pendencias/components/PendenciasSection'
+import { getPedidosDashboard } from '@/features/pedidos-fabrica/services/pedidos-fabrica.service'
 
 const MESES = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -75,6 +87,31 @@ export default async function DashboardPage() {
         <p className="text-sm text-gray-500 mt-1 capitalize">{dataFormatada}</p>
       </div>
 
+      {/* Pendências */}
+      <Suspense fallback={null}>
+        <PendenciasDashboardSection />
+      </Suspense>
+
+      {/* Fornecedores / Produção */}
+      <section>
+        <SectionHeader label="Fornecedores / Produção" />
+        <Suspense fallback={
+          <GridSkeleton count={4} gridClass="grid-cols-2 sm:grid-cols-4" />
+        }>
+          <FornecedoresSection />
+        </Suspense>
+      </section>
+
+      {/* Operacional */}
+      <section>
+        <SectionHeader label="Operacional" />
+        <Suspense fallback={
+          <GridSkeleton count={5} gridClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
+        }>
+          <OperacionalSection />
+        </Suspense>
+      </section>
+
       {/* Agenda — Hoje */}
       <section>
         <SectionHeader label="Agenda — Hoje" />
@@ -120,6 +157,71 @@ export default async function DashboardPage() {
           <EstoqueSection />
         </Suspense>
       </section>
+    </div>
+  )
+}
+
+async function OperacionalSection() {
+  const dados = await getDashboardOperacional()
+  const temAtrasadas = dados.os_atrasadas > 0
+
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <StatCard
+        label="Instalações hoje"
+        value={dados.instalacoes_hoje}
+        description="agendadas para hoje"
+        icon={CalendarCheck}
+        iconBg="bg-blue-50"
+        iconColor="text-blue-600"
+        compact
+        href="/agenda"
+      />
+      <StatCard
+        label="Instalações amanhã"
+        value={dados.instalacoes_amanha}
+        description="agendadas para amanhã"
+        icon={CalendarClock}
+        iconBg="bg-indigo-50"
+        iconColor="text-indigo-600"
+        compact
+        href="/agenda"
+      />
+      <StatCard
+        label="OS em execução"
+        value={dados.os_em_execucao_hoje}
+        description="em execução ou pronta"
+        icon={Wrench}
+        iconBg="bg-orange-50"
+        iconColor="text-orange-600"
+        valueColor="text-orange-700"
+        compact
+        href="/os?status=em_execucao"
+      />
+      <StatCard
+        label="OS atrasadas"
+        value={dados.os_atrasadas}
+        description="data vencida, não concluídas"
+        icon={AlertTriangle}
+        iconBg={temAtrasadas ? 'bg-red-50' : 'bg-gray-100'}
+        iconColor={temAtrasadas ? 'text-red-500' : 'text-gray-400'}
+        valueColor={temAtrasadas ? 'text-red-600' : 'text-gray-900'}
+        cardBg={temAtrasadas ? 'bg-red-50' : 'bg-white'}
+        borderColor={temAtrasadas ? 'border-red-200' : 'border-gray-200'}
+        compact
+        href="/os"
+      />
+      <StatCard
+        label="Concluídas no mês"
+        value={dados.os_concluidas_mes}
+        description="OS finalizadas este mês"
+        icon={ClipboardList}
+        iconBg="bg-green-50"
+        iconColor="text-green-600"
+        valueColor="text-green-700"
+        compact
+        href="/os?status=concluida"
+      />
     </div>
   )
 }
@@ -331,5 +433,72 @@ async function EstoqueSection() {
         href="/estoque"
       />
     </div>
+  )
+}
+
+async function FornecedoresSection() {
+  const dados = await getPedidosDashboard()
+  const temAtrasados = dados.atrasados > 0
+
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <StatCard
+        label="Aguardando envio"
+        value={dados.aguardando_envio}
+        description="pedidos não enviados"
+        icon={Send}
+        iconBg="bg-gray-100"
+        iconColor="text-gray-500"
+        compact
+        href="/pedidos-fabrica"
+      />
+      <StatCard
+        label="Em produção"
+        value={dados.em_producao}
+        description="enviados ou em fabricação"
+        icon={Hammer}
+        iconBg="bg-amber-50"
+        iconColor="text-amber-600"
+        valueColor="text-amber-700"
+        compact
+        href="/pedidos-fabrica"
+      />
+      <StatCard
+        label="Recebidos hoje"
+        value={dados.recebidos_hoje}
+        description="materiais chegaram hoje"
+        icon={PackageCheck}
+        iconBg="bg-green-50"
+        iconColor="text-green-600"
+        valueColor="text-green-700"
+        compact
+        href="/pedidos-fabrica"
+      />
+      <StatCard
+        label="Atrasados +30d"
+        value={dados.atrasados}
+        description="pedidos abertos há mais de 30 dias"
+        icon={Factory}
+        iconBg={temAtrasados ? 'bg-red-50' : 'bg-gray-100'}
+        iconColor={temAtrasados ? 'text-red-500' : 'text-gray-400'}
+        valueColor={temAtrasados ? 'text-red-600' : 'text-gray-900'}
+        cardBg={temAtrasados ? 'bg-red-50' : 'bg-white'}
+        borderColor={temAtrasados ? 'border-red-200' : 'border-gray-200'}
+        compact
+        href="/pedidos-fabrica"
+      />
+    </div>
+  )
+}
+
+async function PendenciasDashboardSection() {
+  const pendencias = await getPendenciasAbertas()
+  if (pendencias.length === 0) return null
+
+  return (
+    <section className="space-y-3">
+      <SectionHeader label={`Pendências (${pendencias.length})`} />
+      <PendenciasSection pendencias={pendencias} />
+    </section>
   )
 }

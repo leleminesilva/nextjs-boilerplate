@@ -98,7 +98,12 @@ export async function atualizarStatusOS(
       .eq('id', id)
       .single()
 
-    if (!os?.equipe_id || !os?.data_instalacao) {
+    const ordemServico = os as {
+      equipe_id?: string | null
+      data_instalacao?: string | null
+    } | null
+
+    if (!ordemServico?.equipe_id || !ordemServico?.data_instalacao) {
       return { error: 'Defina equipe e data de instalação antes de agendar.' }
     }
   }
