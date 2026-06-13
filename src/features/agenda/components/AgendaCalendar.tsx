@@ -157,7 +157,7 @@ function DiaView({ data, instalacoes }: { data: string; instalacoes: AgendaInsta
   if (doDia.length === 0) {
     return (
       <div className="py-16 text-center">
-        <p className="text-sm text-gray-400">Nenhuma instalação para este dia.</p>
+        <p className="text-sm text-gray-600">Nenhuma instalação para este dia.</p>
       </div>
     )
   }
@@ -254,7 +254,7 @@ function MesView({
       {/* Cabeçalho dos dias */}
       <div className="grid grid-cols-7 border-b border-gray-200">
         {DIAS_SEMANA.map((dia) => (
-          <div key={dia} className="text-center text-xs font-medium text-gray-500 py-2">
+          <div key={dia} className="text-center text-xs font-medium text-gray-600 py-2">
             {dia}
           </div>
         ))}
@@ -286,7 +286,7 @@ function MesView({
                       ? 'bg-blue-600 text-white'
                       : isNoMes
                       ? 'text-gray-900'
-                      : 'text-gray-400'
+                      : 'text-gray-500'
                   }`}
                 >
                   {cel.getDate()}

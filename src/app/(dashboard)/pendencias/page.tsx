@@ -27,7 +27,7 @@ export default async function PendenciasPage() {
     <div className="p-8 space-y-8 max-w-4xl">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Pendências</h1>
-        <p className="text-sm text-gray-500 mt-1">Central de ações que precisam de atenção operacional</p>
+        <p className="text-sm text-gray-600 mt-1">Central de ações que precisam de atenção operacional</p>
       </div>
 
       {/* Abertas */}
@@ -41,7 +41,7 @@ export default async function PendenciasPage() {
       {/* Resolvidas */}
       {resolvidas.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest">
             Resolvidas ({resolvidas.length})
           </h2>
           <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
@@ -57,7 +57,7 @@ export default async function PendenciasPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-700 line-through">{p.titulo}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-600 mt-0.5">
                       Resolvida em {p.resolvida_em ? formatData(p.resolvida_em) : '—'}
                     </p>
                   </div>

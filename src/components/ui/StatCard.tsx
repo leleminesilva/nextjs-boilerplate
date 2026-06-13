@@ -38,7 +38,7 @@ export function StatCard({
       </div>
       <p className={`font-bold ${compact ? 'text-2xl' : 'text-3xl'} ${valueColor}`}>{value}</p>
       {description && (
-        <p className="text-xs text-gray-400 mt-1">{description}</p>
+        <p className="text-xs text-gray-600 mt-1">{description}</p>
       )}
     </div>
   )

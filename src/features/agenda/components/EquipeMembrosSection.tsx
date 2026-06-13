@@ -46,7 +46,7 @@ export function EquipeMembrosSection({ equipeId, membros, usuariosDisponiveis }:
       <h2 className="text-sm font-semibold text-gray-900">Membros da equipe</h2>
 
       {membros.length === 0 ? (
-        <p className="text-sm text-gray-500">Nenhum membro adicionado.</p>
+        <p className="text-sm text-gray-600">Nenhum membro adicionado.</p>
       ) : (
         <div className="rounded-lg border border-gray-200 overflow-hidden">
           <table className="w-full text-sm">
@@ -61,7 +61,7 @@ export function EquipeMembrosSection({ equipeId, membros, usuariosDisponiveis }:
               {membros.map((m) => (
                 <tr key={m.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-4 py-2 font-medium text-gray-900">{m.usuario?.nome}</td>
-                  <td className="px-4 py-2 text-gray-500">
+                  <td className="px-4 py-2 text-gray-600">
                     {CARGO_LABEL[m.usuario?.cargo ?? ''] ?? m.usuario?.cargo}
                   </td>
                   <td className="px-4 py-2 text-right">

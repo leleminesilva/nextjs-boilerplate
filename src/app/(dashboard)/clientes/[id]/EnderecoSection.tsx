@@ -37,6 +37,7 @@ function NovoEnderecoForm({ clienteId }: { clienteId: string }) {
   const estadoRef    = useRef<HTMLSelectElement>(null)
 
   const success = state && 'success' in state && state.success
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (success) setOpen(false) }, [success])
 
   async function handleCepBlur(e: React.FocusEvent<HTMLInputElement>) {
@@ -188,7 +189,7 @@ function EnderecoCard({ endereco, clienteId }: { endereco: EnderecoRow; clienteI
         <MapPin size={16} className="mt-0.5 text-gray-400 shrink-0" />
         <div>
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-xs font-medium text-gray-500">
+            <span className="text-xs font-medium text-gray-700">
               {TIPO_ENDERECO_LABEL[endereco.tipo] ?? endereco.tipo}
             </span>
             {endereco.principal && (
@@ -220,7 +221,7 @@ export function EnderecoSection({ clienteId, enderecos }: EnderecoSectionProps) 
       <h2 className="text-base font-semibold text-gray-900">Endereços</h2>
 
       {enderecos.length === 0 ? (
-        <p className="text-sm text-gray-500">Nenhum endereço cadastrado.</p>
+        <p className="text-sm text-gray-600">Nenhum endereço cadastrado.</p>
       ) : (
         <div className="space-y-2">
           {enderecos.map((e) => (

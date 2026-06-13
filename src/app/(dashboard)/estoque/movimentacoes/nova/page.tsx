@@ -15,12 +15,12 @@ export default async function NovaMovimentacaoPage({ searchParams }: Props) {
     <div className="p-8 max-w-xl">
       <div className="mb-6">
         <Link href="/estoque?tab=movimentacoes"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4">
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-700 transition-colors mb-4">
           <ChevronLeft size={16} />
           Voltar para movimentações
         </Link>
         <h1 className="text-2xl font-bold text-gray-900">Nova movimentação</h1>
-        <p className="text-sm text-gray-500 mt-1">Registre entradas, saídas ou ajustes de estoque.</p>
+        <p className="text-sm text-gray-600 mt-1">Registre entradas, saídas ou ajustes de estoque.</p>
       </div>
 
       {(!produtos || produtos.length === 0) ? (

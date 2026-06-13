@@ -39,9 +39,9 @@ function PendenciaItem({ pendencia }: { pendencia: Pendencia }) {
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900">{pendencia.titulo}</p>
         {pendencia.descricao && (
-          <p className="text-xs text-gray-500 mt-0.5">{pendencia.descricao}</p>
+          <p className="text-xs text-gray-600 mt-0.5">{pendencia.descricao}</p>
         )}
-        <p className="text-xs text-gray-400 mt-1">{formatData(pendencia.created_at)}</p>
+        <p className="text-xs text-gray-600 mt-1">{formatData(pendencia.created_at)}</p>
       </div>
       <button
         onClick={handleResolver}
@@ -60,7 +60,7 @@ export function PendenciasSection({ pendencias }: { pendencias: Pendencia[] }) {
     return (
       <div className="rounded-xl border border-gray-200 bg-white px-6 py-10 text-center">
         <CheckCircle2 size={32} className="mx-auto mb-2 text-green-400" />
-        <p className="text-sm text-gray-400">Nenhuma pendência em aberto.</p>
+        <p className="text-sm text-gray-600">Nenhuma pendência em aberto.</p>
       </div>
     )
   }

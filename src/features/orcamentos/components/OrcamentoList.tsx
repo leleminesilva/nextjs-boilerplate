@@ -61,12 +61,12 @@ export function OrcamentoList({
           placeholder="Buscar por número ou cliente…"
           defaultValue={search}
           onChange={(e) => updateParam('search', e.target.value)}
-          className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <select
           defaultValue={statusFilter || 'todos'}
           onChange={(e) => updateParam('status', e.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           {STATUS_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
@@ -84,7 +84,7 @@ export function OrcamentoList({
       {/* Table */}
       {orcamentos.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">Nenhum orçamento encontrado.</p>
+          <p className="text-sm text-gray-600">Nenhum orçamento encontrado.</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">

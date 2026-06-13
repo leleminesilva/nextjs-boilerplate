@@ -46,7 +46,7 @@ export function AgendamentoSection({
       {readonly ? (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
           <div>
-            <p className="text-xs text-gray-500 mb-0.5">Data de instalação</p>
+            <p className="text-xs text-gray-700 mb-0.5">Data de instalação</p>
             <p className="font-medium text-gray-900">
               {dataInstalacao
                 ? new Intl.DateTimeFormat('pt-BR').format(new Date(dataInstalacao + 'T00:00:00'))
@@ -54,15 +54,15 @@ export function AgendamentoSection({
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-500 mb-0.5">Início</p>
+            <p className="text-xs text-gray-700 mb-0.5">Início</p>
             <p className="font-medium text-gray-900">{fmt5(horaInicio) || '—'}</p>
           </div>
           <div>
-            <p className="text-xs text-gray-500 mb-0.5">Fim</p>
+            <p className="text-xs text-gray-700 mb-0.5">Fim</p>
             <p className="font-medium text-gray-900">{fmt5(horaFim) || '—'}</p>
           </div>
           <div>
-            <p className="text-xs text-gray-500 mb-0.5">Equipe</p>
+            <p className="text-xs text-gray-700 mb-0.5">Equipe</p>
             <p className="font-medium text-gray-900">
               {equipes.find((e) => e.id === equipeId)?.nome ?? (equipeId ? 'Equipe desconhecida' : '—')}
             </p>
@@ -87,7 +87,7 @@ export function AgendamentoSection({
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Hora início <span className="text-gray-400 text-xs">(opcional)</span>
+                Hora início <span className="text-gray-600 text-xs">(opcional)</span>
               </label>
               <input
                 type="time"
@@ -98,7 +98,7 @@ export function AgendamentoSection({
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Hora fim <span className="text-gray-400 text-xs">(opcional)</span>
+                Hora fim <span className="text-gray-600 text-xs">(opcional)</span>
               </label>
               <input
                 type="time"
@@ -109,7 +109,7 @@ export function AgendamentoSection({
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Equipe <span className="text-gray-400 text-xs">(opcional)</span>
+                Equipe <span className="text-gray-600 text-xs">(opcional)</span>
               </label>
               <select
                 name="equipe_id"

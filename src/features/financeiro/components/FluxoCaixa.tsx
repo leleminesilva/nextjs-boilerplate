@@ -71,37 +71,37 @@ export function FluxoCaixa({ dados, lancamentos, mes, ano }: FluxoCaixaProps) {
       {/* Cards de resumo */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <p className="text-xs font-medium text-gray-500 mb-1">Entradas</p>
+          <p className="text-xs font-medium text-gray-600 mb-1">Entradas</p>
           <p className="text-lg font-bold text-green-700">{formatBRL(dados.entradas)}</p>
-          <p className="text-xs text-gray-400 mt-0.5">pagas</p>
+          <p className="text-xs text-gray-600 mt-0.5">pagas</p>
         </div>
         <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <p className="text-xs font-medium text-gray-500 mb-1">Saídas</p>
+          <p className="text-xs font-medium text-gray-600 mb-1">Saídas</p>
           <p className="text-lg font-bold text-red-600">{formatBRL(dados.saidas)}</p>
-          <p className="text-xs text-gray-400 mt-0.5">pagas</p>
+          <p className="text-xs text-gray-600 mt-0.5">pagas</p>
         </div>
         <div className={`rounded-xl border p-4 ${saldoPositivo ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'}`}>
-          <p className="text-xs font-medium text-gray-500 mb-1">Saldo</p>
+          <p className="text-xs font-medium text-gray-600 mb-1">Saldo</p>
           <p className={`text-lg font-bold ${saldoPositivo ? 'text-green-700' : 'text-red-600'}`}>
             {formatBRL(dados.saldo)}
           </p>
-          <p className="text-xs text-gray-400 mt-0.5">realizado</p>
+          <p className="text-xs text-gray-600 mt-0.5">realizado</p>
         </div>
         <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <p className="text-xs font-medium text-gray-500 mb-1">Pendentes</p>
+          <p className="text-xs font-medium text-gray-600 mb-1">Pendentes</p>
           <div className="flex gap-2 items-baseline">
             <span className="text-sm font-semibold text-green-600">+{formatBRL(dados.aReceber)}</span>
-            <span className="text-xs text-gray-400">/</span>
+            <span className="text-xs text-gray-600">/</span>
             <span className="text-sm font-semibold text-red-500">-{formatBRL(dados.aPagar)}</span>
           </div>
-          <p className="text-xs text-gray-400 mt-0.5">receber / pagar</p>
+          <p className="text-xs text-gray-600 mt-0.5">receber / pagar</p>
         </div>
       </div>
 
       {/* Extrato do mês */}
       {lancamentos.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">Nenhum lançamento neste mês.</p>
+          <p className="text-sm text-gray-600">Nenhum lançamento neste mês.</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
@@ -127,7 +127,7 @@ export function FluxoCaixa({ dados, lancamentos, mes, ano }: FluxoCaixaProps) {
                     <td className="px-4 py-3">
                       <div className="font-medium text-gray-900">{l.descricao}</div>
                       {isReceita && l.cliente && (
-                        <div className="text-xs text-gray-400">{l.cliente.nome}</div>
+                        <div className="text-xs text-gray-600">{l.cliente.nome}</div>
                       )}
                     </td>
                     <td className="px-4 py-3 text-gray-600 hidden sm:table-cell">

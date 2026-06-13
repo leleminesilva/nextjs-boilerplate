@@ -32,13 +32,10 @@ CREATE TRIGGER trg_empresas_updated_at
 -- ============================================================
 -- ROW LEVEL SECURITY
 -- Empresas are managed exclusively by the service role.
--- Regular users may only read their own empresa.
+-- The SELECT policy using auth_empresa_id() is applied in
+-- 002c_add_rls_empresas_usuarios.sql after the function exists.
 -- ============================================================
 ALTER TABLE public.empresas ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "empresas: select own empresa"
-  ON public.empresas FOR SELECT
-  USING (id = public.auth_empresa_id());
 
 CREATE POLICY "empresas: insert via service role only"
   ON public.empresas FOR INSERT

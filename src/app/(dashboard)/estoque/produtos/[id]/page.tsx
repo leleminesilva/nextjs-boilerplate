@@ -22,14 +22,14 @@ export default async function ProdutoDetalhePage({ params }: Props) {
     <div className="p-8 max-w-2xl space-y-8">
       <div>
         <Link href="/estoque?tab=produtos"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4">
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-700 transition-colors mb-4">
           <ChevronLeft size={16} />
           Voltar para produtos
         </Link>
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{produto.nome}</h1>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-sm text-gray-600 mt-0.5">
               Estoque atual: <strong>{Number(produto.estoque_atual).toLocaleString('pt-BR')} {produto.unidade}</strong>
             </p>
           </div>

@@ -19,7 +19,7 @@ export default async function PedidosFabricaPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Pedidos para Fábrica</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-600 mt-1">
             {pedidos.length} {pedidos.length === 1 ? 'pedido' : 'pedidos'} cadastrados
           </p>
         </div>
@@ -27,9 +27,9 @@ export default async function PedidosFabricaPage() {
 
       {pedidos.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <Factory size={36} className="mx-auto mb-3 text-gray-300" />
-          <p className="text-sm text-gray-400">Nenhum pedido para fábrica criado ainda.</p>
-          <p className="text-xs text-gray-400 mt-1">Gere pedidos a partir das Ordens de Serviço.</p>
+          <Factory size={36} className="mx-auto mb-3 text-gray-400" />
+          <p className="text-sm text-gray-600">Nenhum pedido para fábrica criado ainda.</p>
+          <p className="text-xs text-gray-600 mt-1">Gere pedidos a partir das Ordens de Serviço.</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
@@ -66,7 +66,7 @@ export default async function PedidosFabricaPage() {
                         {STATUS_PEDIDO_LABEL[p.status as StatusPedidoFabrica]}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-gray-500">{fmtData(p.created_at)}</td>
+                    <td className="px-4 py-3 text-gray-600">{fmtData(p.created_at)}</td>
                   </tr>
                 )
               })}

@@ -89,7 +89,7 @@ export function ProdutoOrcamentoForm({ produto, action }: ProdutoOrcamentoFormPr
             defaultValue={Number(produto?.valor_minimo ?? 0)}
             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <p className="mt-1 text-xs text-gray-400">Aplicado quando a área calculada resulta em valor inferior</p>
+          <p className="mt-1 text-xs text-gray-600">Aplicado quando a área calculada resulta em valor inferior</p>
         </div>
       </div>
 

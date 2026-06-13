@@ -54,7 +54,7 @@ export default async function AgendaPage({ searchParams }: Props) {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Agenda</h1>
-          <p className="text-sm text-gray-500 mt-1">Compromissos e instalações operacionais.</p>
+          <p className="text-sm text-gray-600 mt-1">Compromissos e instalações operacionais.</p>
         </div>
         <Link
           href="/agenda/equipes"
@@ -84,7 +84,7 @@ export default async function AgendaPage({ searchParams }: Props) {
               className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                 tab === key
                   ? 'border-blue-600 text-blue-700'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-800'
               }`}
             >
               {label}

@@ -44,15 +44,15 @@ export default async function CompromissoDetalhePage({ params }: Props) {
     <div className="p-8 max-w-2xl space-y-8">
       <div>
         <Link href="/agenda"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4">
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800 transition-colors mb-4">
           <ChevronLeft size={16} />
           Voltar para agenda
         </Link>
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{compromisso.titulo}</h1>
-            <p className="text-sm text-gray-500 mt-0.5">{compromisso.cliente.nome}</p>
-            <p className="text-sm text-gray-400 mt-0.5 capitalize">
+            <p className="text-sm text-gray-600 mt-0.5">{compromisso.cliente.nome}</p>
+            <p className="text-sm text-gray-600 mt-0.5 capitalize">
               {formatDataHora(compromisso.data_hora)}
             </p>
           </div>

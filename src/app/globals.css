@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* ── Class-based dark mode (ThemeProvider adds .dark to <html>) ─────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ──────────────────────────────────────────────────────── */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -12,15 +16,160 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── Form text visibility (Tailwind v4 + system dark mode fix) ───────────── */
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea,
+  button {
+    color: #111827;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  color: #111827 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+/* ── Dark mode — global overrides ──────────────────────────────────────────
+   Specificity: .dark .bg-white (0,2,0) beats .bg-white (0,1,0).
+   Applies automatically to all components without touching them.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Backgrounds */
+.dark .bg-white          { background-color: #1e293b; }
+.dark .bg-gray-50        { background-color: #0f172a; }
+.dark .bg-gray-100       { background-color: #1e293b; }
+.dark .bg-gray-200       { background-color: #334155; }
+
+/* Hover backgrounds */
+.dark .hover\:bg-gray-50:hover  { background-color: #1e293b; }
+.dark .hover\:bg-gray-100:hover { background-color: #334155; }
+
+/* Text */
+.dark .text-gray-900 { color: #f1f5f9; }
+.dark .text-gray-800 { color: #e2e8f0; }
+.dark .text-gray-700 { color: #cbd5e1; }
+.dark .text-gray-600 { color: #94a3b8; }
+.dark .text-gray-500 { color: #64748b; }
+.dark .text-gray-400 { color: #475569; }
+.dark .text-gray-300 { color: #334155; }
+
+/* Borders */
+.dark .border-gray-200 { border-color: #334155; }
+.dark .border-gray-300 { border-color: #475569; }
+
+/* Dividers */
+.dark .divide-gray-100 > * + * { border-color: #334155; }
+.dark .divide-gray-200 > * + * { border-color: #475569; }
+
+/* Body background in dark mode */
+.dark body {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Form elements in dark mode */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dark select,
+.dark textarea {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* ── Primary color theming ──────────────────────────────────────────────────
+   ThemeProvider sets data-primary on <html>.
+   Tailwind v4 references --color-blue-* as CSS variables, so overriding them
+   remaps ALL bg-blue-*, text-blue-*, border-blue-* utilities automatically.
+   ───────────────────────────────────────────────────────────────────────── */
+
+[data-primary="green"] {
+  --color-blue-50:  var(--color-green-50);
+  --color-blue-100: var(--color-green-100);
+  --color-blue-200: var(--color-green-200);
+  --color-blue-300: var(--color-green-300);
+  --color-blue-400: var(--color-green-400);
+  --color-blue-500: var(--color-green-500);
+  --color-blue-600: var(--color-green-600);
+  --color-blue-700: var(--color-green-700);
+  --color-blue-800: var(--color-green-800);
+  --color-blue-900: var(--color-green-900);
+}
+
+[data-primary="red"] {
+  --color-blue-50:  var(--color-red-50);
+  --color-blue-100: var(--color-red-100);
+  --color-blue-200: var(--color-red-200);
+  --color-blue-300: var(--color-red-300);
+  --color-blue-400: var(--color-red-400);
+  --color-blue-500: var(--color-red-500);
+  --color-blue-600: var(--color-red-600);
+  --color-blue-700: var(--color-red-700);
+  --color-blue-800: var(--color-red-800);
+  --color-blue-900: var(--color-red-900);
+}
+
+[data-primary="purple"] {
+  --color-blue-50:  var(--color-purple-50);
+  --color-blue-100: var(--color-purple-100);
+  --color-blue-200: var(--color-purple-200);
+  --color-blue-300: var(--color-purple-300);
+  --color-blue-400: var(--color-purple-400);
+  --color-blue-500: var(--color-purple-500);
+  --color-blue-600: var(--color-purple-600);
+  --color-blue-700: var(--color-purple-700);
+  --color-blue-800: var(--color-purple-800);
+  --color-blue-900: var(--color-purple-900);
+}
+
+[data-primary="orange"] {
+  --color-blue-50:  var(--color-orange-50);
+  --color-blue-100: var(--color-orange-100);
+  --color-blue-200: var(--color-orange-200);
+  --color-blue-300: var(--color-orange-300);
+  --color-blue-400: var(--color-orange-400);
+  --color-blue-500: var(--color-orange-500);
+  --color-blue-600: var(--color-orange-600);
+  --color-blue-700: var(--color-orange-700);
+  --color-blue-800: var(--color-orange-800);
+  --color-blue-900: var(--color-orange-900);
+}
+
+[data-primary="gray"] {
+  --color-blue-50:  var(--color-slate-50);
+  --color-blue-100: var(--color-slate-100);
+  --color-blue-200: var(--color-slate-200);
+  --color-blue-300: var(--color-slate-300);
+  --color-blue-400: var(--color-slate-400);
+  --color-blue-500: var(--color-slate-500);
+  --color-blue-600: var(--color-slate-600);
+  --color-blue-700: var(--color-slate-700);
+  --color-blue-800: var(--color-slate-800);
+  --color-blue-900: var(--color-slate-900);
+}
+/* blue (default) — no override needed */

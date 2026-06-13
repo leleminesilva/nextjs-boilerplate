@@ -32,20 +32,11 @@ CREATE TRIGGER trg_usuarios_updated_at
 
 -- ============================================================
 -- ROW LEVEL SECURITY
+-- SELECT and UPDATE policies that use auth_empresa_id() are
+-- applied in 002c_add_rls_empresas_usuarios.sql after the
+-- function is defined in 002b_create_auth_functions.sql.
 -- ============================================================
 ALTER TABLE public.usuarios ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "usuarios: select within empresa"
-  ON public.usuarios FOR SELECT
-  USING (empresa_id = public.auth_empresa_id());
-
-CREATE POLICY "usuarios: update own row"
-  ON public.usuarios FOR UPDATE
-  USING (id = auth.uid())
-  WITH CHECK (
-    id = auth.uid()
-    AND empresa_id = public.auth_empresa_id()
-  );
 
 CREATE POLICY "usuarios: insert via service role only"
   ON public.usuarios FOR INSERT

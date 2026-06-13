@@ -58,5 +58,5 @@ export const STATUS_COLOR: Record<OrcamentoStatus, string> = {
   enviado:   'bg-blue-50 text-blue-700',
   aprovado:  'bg-green-50 text-green-700',
   rejeitado: 'bg-red-50 text-red-700',
-  cancelado: 'bg-gray-100 text-gray-400',
+  cancelado: 'bg-gray-100 text-gray-600',
 }

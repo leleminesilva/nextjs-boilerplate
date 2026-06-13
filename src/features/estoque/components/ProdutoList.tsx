@@ -40,7 +40,7 @@ export function ProdutoList({ produtos, total, page, pageSize, search }: Produto
       <div className="flex items-center gap-3">
         <input type="search" placeholder="Buscar produto…" defaultValue={search}
           onChange={(e) => updateParam('search', e.target.value)}
-          className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         <Link href="/estoque/produtos/novo"
           className="ml-auto flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap">
           <Plus size={15} />
@@ -50,7 +50,7 @@ export function ProdutoList({ produtos, total, page, pageSize, search }: Produto
 
       {produtos.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">Nenhum produto encontrado.</p>
+          <p className="text-sm text-gray-600">Nenhum produto encontrado.</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
@@ -73,7 +73,7 @@ export function ProdutoList({ produtos, total, page, pageSize, search }: Produto
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-gray-900">{p.nome}</span>
-                        <span className="text-xs text-gray-400">{p.unidade}</span>
+                        <span className="text-xs text-gray-600">{p.unidade}</span>
                         {baixo && p.ativo && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
                             <AlertTriangle size={10} />
@@ -81,12 +81,12 @@ export function ProdutoList({ produtos, total, page, pageSize, search }: Produto
                           </span>
                         )}
                       </div>
-                      {p.descricao && <div className="text-xs text-gray-400 mt-0.5">{p.descricao}</div>}
+                      {p.descricao && <div className="text-xs text-gray-600 mt-0.5">{p.descricao}</div>}
                     </td>
                     <td className={`px-4 py-3 text-right font-semibold ${baixo && p.ativo ? 'text-amber-700' : 'text-gray-900'}`}>
                       {Number(p.estoque_atual).toLocaleString('pt-BR')}
                     </td>
-                    <td className="px-4 py-3 text-right text-gray-500 hidden sm:table-cell">
+                    <td className="px-4 py-3 text-right text-gray-600 hidden sm:table-cell">
                       {Number(p.estoque_minimo).toLocaleString('pt-BR')}
                     </td>
                     <td className="px-4 py-3 text-right text-gray-600 hidden md:table-cell">

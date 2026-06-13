@@ -50,7 +50,7 @@ export function MovimentacaoList({ movimentacoes, total, page, pageSize, tipoFil
       <div className="flex items-center gap-3">
         <select defaultValue={tipoFilter || 'todos'}
           onChange={(e) => updateParam('tipo', e.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
           {TIPO_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
         <Link href="/estoque/movimentacoes/nova"
@@ -62,7 +62,7 @@ export function MovimentacaoList({ movimentacoes, total, page, pageSize, tipoFil
 
       {movimentacoes.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">Nenhuma movimentação encontrada.</p>
+          <p className="text-sm text-gray-600">Nenhuma movimentação encontrada.</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
@@ -95,9 +95,9 @@ export function MovimentacaoList({ movimentacoes, total, page, pageSize, tipoFil
                     </td>
                     <td className="px-4 py-3 text-right font-semibold text-gray-900">
                       {tipo === 'saida' ? '-' : '+'}{Number(m.quantidade).toLocaleString('pt-BR')}
-                      <span className="ml-1 text-xs text-gray-400">{produto?.unidade}</span>
+                      <span className="ml-1 text-xs text-gray-600">{produto?.unidade}</span>
                     </td>
-                    <td className="px-4 py-3 text-gray-500 hidden sm:table-cell">{m.observacao ?? '—'}</td>
+                    <td className="px-4 py-3 text-gray-600 hidden sm:table-cell">{m.observacao ?? '—'}</td>
                   </tr>
                 )
               })}

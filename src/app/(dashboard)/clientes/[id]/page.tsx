@@ -24,7 +24,7 @@ export default async function ClienteDetalhePage({ params }: Props) {
       <div>
         <Link
           href="/clientes"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4"
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800 transition-colors mb-4"
         >
           <ChevronLeft size={16} />
           Voltar para clientes
@@ -32,7 +32,7 @@ export default async function ClienteDetalhePage({ params }: Props) {
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{cliente.nome}</h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-600 mt-1">
               {cliente.tipo === 'pessoa_fisica' ? 'Pessoa Física' : 'Pessoa Jurídica'}
               {cliente.cpf_cnpj && ` · ${cliente.cpf_cnpj}`}
             </p>
@@ -41,7 +41,7 @@ export default async function ClienteDetalhePage({ params }: Props) {
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
               cliente.ativo
                 ? 'bg-green-50 text-green-700'
-                : 'bg-gray-100 text-gray-500'
+                : 'bg-gray-100 text-gray-700'
             }`}
           >
             {cliente.ativo ? 'Ativo' : 'Inativo'}

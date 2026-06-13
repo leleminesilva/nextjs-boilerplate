@@ -72,6 +72,12 @@ export const NAV_ITEMS: NavItem[] = [
     cargos: ['administrador', 'gestor', 'estoquista'],
   },
   {
+    label: 'Ponto',
+    href: '/ponto',
+    icon: 'Timer',
+    cargos: ALL_CARGOS,
+  },
+  {
     label: 'Configurações',
     href: '/configuracoes',
     icon: 'Settings',

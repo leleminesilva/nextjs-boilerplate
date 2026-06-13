@@ -1,6 +1,10 @@
 -- ============================================================
--- CORE AUTH HELPER FUNCTIONS
--- Run after 000_create_enums.sql, before any table migration.
+-- AUTH HELPER FUNCTIONS
+-- Runs after 002_create_usuarios.sql — requires public.usuarios.
+--
+-- PostgreSQL validates SQL-language function bodies at creation
+-- time, so these functions CANNOT be defined before the
+-- public.usuarios table exists.
 -- ============================================================
 
 -- Returns the empresa_id of the currently authenticated user.
@@ -35,16 +39,4 @@ AS $$
   FROM public.usuarios
   WHERE id = auth.uid()
   LIMIT 1;
-$$;
-
--- Reusable updated_at trigger function.
--- Applied to every table that has an updated_at column.
-CREATE OR REPLACE FUNCTION public.set_updated_at()
-RETURNS trigger
-LANGUAGE plpgsql
-AS $$
-BEGIN
-  NEW.updated_at = now();
-  RETURN NEW;
-END;
 $$;

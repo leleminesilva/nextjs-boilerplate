@@ -29,7 +29,7 @@ export default async function FinanceiroPage({ searchParams }: Props) {
     <div className="p-8 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Financeiro</h1>
-        <p className="text-sm text-gray-500 mt-1">Controle de receitas, despesas e fluxo de caixa.</p>
+        <p className="text-sm text-gray-600 mt-1">Controle de receitas, despesas e fluxo de caixa.</p>
       </div>
 
       <Suspense>

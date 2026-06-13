@@ -36,7 +36,7 @@ function LoginForm() {
     <div className="w-full max-w-sm bg-white rounded-2xl shadow-md p-8 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">CRM Demarch</h1>
-        <p className="text-sm text-gray-500 mt-1">Entre na sua conta</p>
+        <p className="text-sm text-gray-600 mt-1">Entre na sua conta</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -81,7 +81,7 @@ function LoginForm() {
         </button>
       </form>
 
-      <p className="text-center text-sm text-gray-500">
+      <p className="text-center text-sm text-gray-600">
         <Link href="/recuperar-senha" className="text-blue-600 hover:underline">
           Esqueci minha senha
         </Link>

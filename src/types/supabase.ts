@@ -19,8 +19,10 @@ export type CompromissoStatus = 'agendado' | 'concluido' | 'cancelado'
 export type CargoEnum =
   | 'administrador'
   | 'gestor'
+  | 'gerente'
   | 'vendedor'
   | 'montador'
+  | 'operacional'
   | 'estoquista'
   | 'financeiro'
 
@@ -87,6 +89,13 @@ export type Database = {
           telefone: string | null
           email: string | null
           logo_url: string | null
+          endereco: string | null
+          numero: string | null
+          bairro: string | null
+          cidade: string | null
+          estado: string | null
+          cep: string | null
+          complemento: string | null
           plano: PlanoEnum
           ativo: boolean
           created_at: string
@@ -100,6 +109,13 @@ export type Database = {
           telefone?: string | null
           email?: string | null
           logo_url?: string | null
+          endereco?: string | null
+          numero?: string | null
+          bairro?: string | null
+          cidade?: string | null
+          estado?: string | null
+          cep?: string | null
+          complemento?: string | null
           plano?: PlanoEnum
           ativo?: boolean
           created_at?: string
@@ -113,6 +129,13 @@ export type Database = {
           telefone?: string | null
           email?: string | null
           logo_url?: string | null
+          endereco?: string | null
+          numero?: string | null
+          bairro?: string | null
+          cidade?: string | null
+          estado?: string | null
+          cep?: string | null
+          complemento?: string | null
           plano?: PlanoEnum
           ativo?: boolean
           updated_at?: string
@@ -606,6 +629,7 @@ export type Database = {
           id: string
           empresa_id: string
           nome: string
+          responsavel_id: string | null
           ativo: boolean
           created_at: string
           updated_at: string
@@ -614,12 +638,14 @@ export type Database = {
           id?: string
           empresa_id: string
           nome: string
+          responsavel_id?: string | null
           ativo?: boolean
           created_at?: string
           updated_at?: string
         }
         Update: {
           nome?: string
+          responsavel_id?: string | null
           ativo?: boolean
           updated_at?: string
         }
@@ -629,6 +655,13 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "equipes_responsavel_id_fkey"
+            columns: ["responsavel_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
             referencedColumns: ["id"]
           }
         ]
@@ -900,6 +933,8 @@ export type Database = {
           nome: string
           cargo: CargoEnum
           ativo: boolean
+          tema: string
+          ultimo_acesso: string | null
           created_at: string
           updated_at: string
         }
@@ -910,6 +945,8 @@ export type Database = {
           nome: string
           cargo: CargoEnum
           ativo?: boolean
+          tema?: string
+          ultimo_acesso?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -919,6 +956,8 @@ export type Database = {
           nome?: string
           cargo?: CargoEnum
           ativo?: boolean
+          tema?: string
+          ultimo_acesso?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -930,6 +969,78 @@ export type Database = {
             referencedColumns: ["id"]
           }
         ]
+      }
+      empresa_configuracoes: {
+        Row: {
+          id: string
+          empresa_id: string
+          tema: string
+          prefixo_orcamento: string
+          prefixo_os: string
+          prefixo_pedido: string
+          notif_os_atrasadas: boolean
+          notif_materiais_pendentes: boolean
+          notif_contas_vencendo: boolean
+          notif_compromissos_dia: boolean
+          cor_primaria: string
+          favicon_url: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          tema?: string
+          prefixo_orcamento?: string
+          prefixo_os?: string
+          prefixo_pedido?: string
+          notif_os_atrasadas?: boolean
+          notif_materiais_pendentes?: boolean
+          notif_contas_vencendo?: boolean
+          notif_compromissos_dia?: boolean
+          cor_primaria?: string
+          favicon_url?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          tema?: string
+          prefixo_orcamento?: string
+          prefixo_os?: string
+          prefixo_pedido?: string
+          notif_os_atrasadas?: boolean
+          notif_materiais_pendentes?: boolean
+          notif_contas_vencendo?: boolean
+          notif_compromissos_dia?: boolean
+          cor_primaria?: string
+          favicon_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      auditoria: {
+        Row: {
+          id: string
+          empresa_id: string
+          usuario_id: string | null
+          entidade: string
+          entidade_id: string | null
+          acao: string
+          descricao: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          usuario_id?: string | null
+          entidade: string
+          entidade_id?: string | null
+          acao: string
+          descricao?: string | null
+          created_at?: string
+        }
+        Update: Record<string, never>
+        Relationships: []
       }
     }
     Views: Record<string, never>
@@ -966,7 +1077,7 @@ export type Database = {
       }
     }
     Enums: {
-      cargo_enum: CargoEnum
+      cargo_enum: CargoEnum  // administrador | gestor | gerente | vendedor | montador | operacional | estoquista | financeiro
       plano_enum: PlanoEnum
       orcamento_status_enum: OrcamentoStatusEnum
       ordem_servico_status_enum: OrdemServicoStatusEnum
@@ -998,5 +1109,7 @@ export type OrdemServicoMaterialRow = Database['public']['Tables']['ordens_servi
 export type EquipeRow               = Database['public']['Tables']['equipes']['Row']
 export type EquipeMembroRow         = Database['public']['Tables']['equipes_membros']['Row']
 export type PendenciaRow            = Database['public']['Tables']['pendencias']['Row']
-export type PedidoFabricaRow        = Database['public']['Tables']['pedidos_fabrica']['Row']
+export type PedidoFabricaRow            = Database['public']['Tables']['pedidos_fabrica']['Row']
+export type EmpresaConfiguracoesRow     = Database['public']['Tables']['empresa_configuracoes']['Row']
+export type AuditoriaRow                = Database['public']['Tables']['auditoria']['Row']
 export type PedidoFabricaItemRow    = Database['public']['Tables']['pedidos_fabrica_itens']['Row']

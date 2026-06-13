@@ -35,5 +35,5 @@ export const STATUS_LABEL: Record<LancamentoStatus, string> = {
 export const STATUS_COLOR: Record<LancamentoStatus, string> = {
   aberto:    'bg-amber-50 text-amber-700',
   pago:      'bg-green-50 text-green-700',
-  cancelado: 'bg-gray-100 text-gray-400',
+  cancelado: 'bg-gray-100 text-gray-600',
 }

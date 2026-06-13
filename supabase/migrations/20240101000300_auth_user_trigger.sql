@@ -46,7 +46,8 @@ BEGIN
       'vendedor'
     )::public.cargo_enum,
     true
-  );
+  )
+  ON CONFLICT (id) DO NOTHING;
 
   RETURN NEW;
 END;

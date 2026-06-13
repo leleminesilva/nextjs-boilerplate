@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { createProxyClient } from '@/lib/supabase/middleware'
 
 // Routes that require an active session
-const PROTECTED_PREFIXES = ['/dashboard', '/clientes', '/orcamentos', '/agenda', '/financeiro', '/estoque', '/configuracoes']
+const PROTECTED_PREFIXES = ['/dashboard', '/clientes', '/orcamentos', '/agenda', '/financeiro', '/estoque', '/configuracoes', '/os', '/pedidos-fabrica', '/pendencias']
 
 // Routes that should redirect to /dashboard when already authenticated.
 // NOTE: /nova-senha is intentionally excluded — authenticated users need it
@@ -18,11 +18,14 @@ function isAuthRoute(pathname: string) {
 }
 
 export async function proxy(request: NextRequest) {
-  const response = NextResponse.next({ request })
-  const supabase = createProxyClient(request, response)
-
-  const { data: { user } } = await supabase.auth.getUser()
   const { pathname } = request.nextUrl
+
+  const response = NextResponse.next({ request })
+  // Forward pathname to Server Components so they can do permission checks
+  response.headers.set('x-pathname', pathname)
+
+  const supabase = createProxyClient(request, response)
+  const { data: { user } } = await supabase.auth.getUser()
 
   // Unauthenticated user trying to access a protected route
   if (!user && isProtected(pathname)) {

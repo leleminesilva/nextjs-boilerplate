@@ -72,7 +72,7 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
       <div>
         <Link
           href="/os"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4"
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800 transition-colors mb-4"
         >
           <ChevronLeft size={16} />
           Voltar para ordens de serviço
@@ -83,12 +83,13 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
               OS <span className="font-mono">#{String(os.numero).padStart(6, '0')}</span>
             </h1>
             {os.orcamento_id && (
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-gray-600 mt-1">
                 Gerada a partir do{' '}
                 <Link href={`/orcamentos/${os.orcamento_id}`} className="text-blue-600 hover:underline">
                   orçamento vinculado
                 </Link>
               </p>
+
             )}
           </div>
           <OSStatusBadge status={status} />
@@ -100,7 +101,7 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
 
         {/* Dados do cliente */}
         <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-1.5">
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Cliente</h2>
+          <h2 className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-3">Cliente</h2>
           <p className="font-semibold text-gray-900">{os.cliente.nome}</p>
           {os.cliente.telefone && (
             <p className="text-sm text-gray-600">{os.cliente.telefone}</p>
@@ -109,7 +110,7 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
             <p className="text-sm text-gray-600">{os.cliente.email}</p>
           )}
           {endereco && (
-            <div className="pt-1 text-sm text-gray-500 space-y-0.5">
+            <div className="pt-1 text-sm text-gray-600 space-y-0.5">
               <p>
                 {[endereco.logradouro, endereco.numero, endereco.complemento]
                   .filter(Boolean)
@@ -137,16 +138,16 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
 
         {/* Dados da instalação */}
         <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-1.5">
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Instalação</h2>
+          <h2 className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-3">Instalação</h2>
           <div className="flex items-baseline gap-2">
-            <span className="text-sm text-gray-500">Data prevista:</span>
-            <span className={`text-sm font-medium ${os.data_instalacao ? 'text-gray-900' : 'text-gray-400'}`}>
+            <span className="text-sm text-gray-700">Data prevista:</span>
+            <span className={`text-sm font-medium ${os.data_instalacao ? 'text-gray-900' : 'text-gray-600'}`}>
               {fmtData(os.data_instalacao) ?? 'Não agendada'}
             </span>
           </div>
           {os.hora_inicio && (
             <div className="flex items-baseline gap-2">
-              <span className="text-sm text-gray-500">Horário:</span>
+              <span className="text-sm text-gray-700">Horário:</span>
               <span className="text-sm font-medium text-gray-900">
                 {os.hora_inicio.slice(0, 5)}
                 {os.hora_fim ? `–${os.hora_fim.slice(0, 5)}` : ''}
@@ -154,7 +155,7 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
             </div>
           )}
           <div className="flex items-baseline gap-2">
-            <span className="text-sm text-gray-500">Status:</span>
+            <span className="text-sm text-gray-700">Status:</span>
             <OSStatusBadge status={status} size="sm" />
           </div>
         </div>
@@ -265,28 +266,28 @@ export default async function OrdemServicoDetalhePage({ params }: Props) {
 
       {/* Histórico operacional */}
       <div className="bg-gray-50 rounded-xl border border-gray-200 p-5">
-        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">
+        <h2 className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-4">
           Histórico operacional
         </h2>
         <dl className="space-y-2 text-sm">
           <div className="flex gap-3">
-            <dt className="text-gray-500 w-40 shrink-0">Criada em:</dt>
+            <dt className="text-gray-600 w-40 shrink-0">Criada em:</dt>
             <dd className="text-gray-900">{fmtDataHora(os.created_at)}</dd>
           </div>
           <div className="flex gap-3">
-            <dt className="text-gray-500 w-40 shrink-0">Última atualização:</dt>
+            <dt className="text-gray-600 w-40 shrink-0">Última atualização:</dt>
             <dd className="text-gray-900">{fmtDataHora(os.updated_at)}</dd>
           </div>
           {os.concluida_em && (
             <>
               <div className="flex gap-3 pt-2 border-t border-gray-200">
-                <dt className="text-gray-500 w-40 shrink-0">Concluída por:</dt>
+                <dt className="text-gray-600 w-40 shrink-0">Concluída por:</dt>
                 <dd className="text-gray-900 font-medium">
                   {os.concluida_por_usuario?.nome ?? 'Usuário desconhecido'}
                 </dd>
               </div>
               <div className="flex gap-3">
-                <dt className="text-gray-500 w-40 shrink-0">Concluída em:</dt>
+                <dt className="text-gray-600 w-40 shrink-0">Concluída em:</dt>
                 <dd className="text-gray-900">{fmtDataHora(os.concluida_em)}</dd>
               </div>
             </>

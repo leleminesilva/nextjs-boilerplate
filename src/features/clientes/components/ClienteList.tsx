@@ -45,7 +45,7 @@ export function ClienteList({ clientes, total, page, pageSize, search }: Cliente
           placeholder="Buscar por nome, CPF/CNPJ, email ou telefone…"
           defaultValue={search}
           onChange={(e) => updateParam('search', e.target.value)}
-          className="w-full max-w-sm rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full max-w-sm rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <Link
           href="/clientes/novo"
@@ -59,7 +59,7 @@ export function ClienteList({ clientes, total, page, pageSize, search }: Cliente
       {/* Table */}
       {clientes.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">Nenhum cliente encontrado.</p>
+          <p className="text-sm text-gray-600">Nenhum cliente encontrado.</p>
           {search && (
             <button
               onClick={() => updateParam('search', '')}
@@ -90,14 +90,14 @@ export function ClienteList({ clientes, total, page, pageSize, search }: Cliente
                   <td className="px-4 py-3 text-gray-600">{c.cpf_cnpj ?? '—'}</td>
                   <td className="px-4 py-3 text-gray-600">
                     <div>{c.email ?? '—'}</div>
-                    {c.telefone && <div className="text-xs text-gray-400">{c.telefone}</div>}
+                    {c.telefone && <div className="text-xs text-gray-600">{c.telefone}</div>}
                   </td>
                   <td className="px-4 py-3">
                     <span
                       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         c.ativo
                           ? 'bg-green-50 text-green-700'
-                          : 'bg-gray-100 text-gray-500'
+                          : 'bg-gray-100 text-gray-700'
                       }`}
                     >
                       {c.ativo ? 'Ativo' : 'Inativo'}

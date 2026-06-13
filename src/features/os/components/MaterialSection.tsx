@@ -41,13 +41,13 @@ export function MaterialSection({ osId, status, materiais, produtos }: Props) {
 
       {encerrada && (
         <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-2">
-          <p className="text-xs text-gray-500">OS encerrada — somente leitura</p>
+          <p className="text-xs text-gray-600">OS encerrada — somente leitura</p>
         </div>
       )}
 
       {/* Lista de materiais */}
       {materiais.length === 0 ? (
-        <p className="text-sm text-gray-400 italic">Nenhum material adicionado.</p>
+        <p className="text-sm text-gray-600 italic">Nenhum material adicionado.</p>
       ) : (
         <div className="rounded-lg border border-gray-200 overflow-hidden">
           <table className="w-full text-sm">
@@ -76,7 +76,7 @@ export function MaterialSection({ osId, status, materiais, produtos }: Props) {
                     <td className="px-4 py-2 text-right text-gray-700">
                       {Number(m.quantidade).toLocaleString('pt-BR')} {m.produto.unidade}
                     </td>
-                    <td className={`px-4 py-2 text-right text-sm ${estoqueInsuficiente ? 'text-red-600 font-semibold' : 'text-gray-500'}`}>
+                    <td className={`px-4 py-2 text-right text-sm ${estoqueInsuficiente ? 'text-red-600 font-semibold' : 'text-gray-600'}`}>
                       {Number(m.produto.estoque_atual).toLocaleString('pt-BR')} {m.produto.unidade}
                     </td>
                     {!encerrada && (

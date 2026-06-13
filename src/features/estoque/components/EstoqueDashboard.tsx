@@ -32,7 +32,7 @@ export function EstoqueDashboard({ dados }: EstoqueDashboardProps) {
             <p className="text-sm font-medium text-gray-600">Produtos em estoque</p>
           </div>
           <p className="text-3xl font-bold text-gray-900">{dados.totalProdutos}</p>
-          <p className="text-xs text-gray-400 mt-1">produtos ativos</p>
+          <p className="text-xs text-gray-600 mt-1">produtos ativos</p>
         </div>
 
         <div className={`rounded-xl border p-5 ${dados.totalBaixoEstoque > 0 ? 'border-amber-200 bg-amber-50' : 'border-gray-200 bg-white'}`}>
@@ -45,7 +45,7 @@ export function EstoqueDashboard({ dados }: EstoqueDashboardProps) {
           <p className={`text-3xl font-bold ${dados.totalBaixoEstoque > 0 ? 'text-amber-700' : 'text-gray-900'}`}>
             {dados.totalBaixoEstoque}
           </p>
-          <p className="text-xs text-gray-400 mt-1">abaixo do mínimo</p>
+          <p className="text-xs text-gray-600 mt-1">abaixo do mínimo</p>
         </div>
 
         <div className="rounded-xl border border-gray-200 bg-white p-5">
@@ -56,7 +56,7 @@ export function EstoqueDashboard({ dados }: EstoqueDashboardProps) {
             <p className="text-sm font-medium text-gray-600">Valor total em estoque</p>
           </div>
           <p className="text-2xl font-bold text-gray-900">{formatBRL(dados.valorTotalEstoque)}</p>
-          <p className="text-xs text-gray-400 mt-1">a preço de custo</p>
+          <p className="text-xs text-gray-600 mt-1">a preço de custo</p>
         </div>
       </div>
 
@@ -82,12 +82,12 @@ export function EstoqueDashboard({ dados }: EstoqueDashboardProps) {
                   <tr key={p.id} className="hover:bg-amber-50/50 transition-colors">
                     <td className="px-4 py-3 font-medium text-gray-900">
                       {p.nome}
-                      <span className="ml-2 text-xs text-gray-400">{p.unidade}</span>
+                      <span className="ml-2 text-xs text-gray-600">{p.unidade}</span>
                     </td>
                     <td className="px-4 py-3 text-right font-semibold text-amber-700">
                       {Number(p.estoque_atual).toLocaleString('pt-BR')}
                     </td>
-                    <td className="px-4 py-3 text-right text-gray-500">
+                    <td className="px-4 py-3 text-right text-gray-600">
                       {Number(p.estoque_minimo).toLocaleString('pt-BR')}
                     </td>
                     <td className="px-4 py-3 text-right">

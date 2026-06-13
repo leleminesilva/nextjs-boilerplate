@@ -25,7 +25,7 @@ export default async function OrdensServicoPage({ searchParams }: Props) {
     <div className="p-8 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Ordens de Serviço</h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-600 mt-1">
           OSs geradas a partir de orçamentos aprovados.
         </p>
       </div>

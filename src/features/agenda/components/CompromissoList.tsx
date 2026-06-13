@@ -113,7 +113,7 @@ export function CompromissoList({
               className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
                 view === tab.value
                   ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-800'
               }`}
             >
               {tab.label}
@@ -134,12 +134,12 @@ export function CompromissoList({
             placeholder="Buscar por cliente ou título…"
             defaultValue={search}
             onChange={(e) => updateParam('search', e.target.value)}
-            className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <select
             defaultValue={statusFilter || 'todos'}
             onChange={(e) => updateParam('status', e.target.value)}
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             {STATUS_FILTER_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
@@ -151,7 +151,7 @@ export function CompromissoList({
       {/* Table */}
       {compromissos.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">{EMPTY_MSG[view]}</p>
+          <p className="text-sm text-gray-600">{EMPTY_MSG[view]}</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">

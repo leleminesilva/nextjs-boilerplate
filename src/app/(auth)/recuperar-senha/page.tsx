@@ -34,9 +34,10 @@ export default function RecuperarSenhaPage() {
     <div className="w-full max-w-sm bg-white rounded-2xl shadow-md p-8 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Recuperar senha</h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-600 mt-1">
           Enviaremos um link para redefinir sua senha.
         </p>
+
       </div>
 
       {sent ? (
@@ -44,7 +45,7 @@ export default function RecuperarSenhaPage() {
           <p className="text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3">
             Email enviado! Verifique sua caixa de entrada e clique no link para redefinir sua senha.
           </p>
-          <p className="text-center text-sm text-gray-500">
+          <p className="text-center text-sm text-gray-600">
             <Link href="/login" className="text-blue-600 hover:underline">
               Voltar para o login
             </Link>
@@ -79,7 +80,7 @@ export default function RecuperarSenhaPage() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-gray-500">
+          <p className="text-center text-sm text-gray-600">
             <Link href="/login" className="text-blue-600 hover:underline">
               Voltar para o login
             </Link>

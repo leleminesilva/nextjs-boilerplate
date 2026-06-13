@@ -39,14 +39,14 @@ export default async function LancamentoDetalhePage({ params }: Props) {
     <div className="p-8 max-w-2xl space-y-8">
       <div>
         <Link href={`/financeiro?tab=${backTab}`}
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4">
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-700 transition-colors mb-4">
           <ChevronLeft size={16} />
           Voltar para financeiro
         </Link>
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">{lancamento.descricao}</h1>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-sm text-gray-600 mt-0.5">
               {TIPO_LABEL[tipo]} · {formatBRL(Number(lancamento.valor))}
             </p>
           </div>

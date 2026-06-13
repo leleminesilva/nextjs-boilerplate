@@ -50,7 +50,7 @@ export default async function OrcamentoDetalhePage({ params }: Props) {
       <div>
         <Link
           href="/orcamentos"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4"
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800 transition-colors mb-4"
         >
           <ChevronLeft size={16} />
           Voltar para orçamentos
@@ -60,7 +60,7 @@ export default async function OrcamentoDetalhePage({ params }: Props) {
             <h1 className="text-2xl font-bold text-gray-900">
               Orçamento <span className="font-mono">#{orcamento.numero}</span>
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-600 mt-1">
               Cliente: {orcamento.cliente.nome}
               {orcamento.cliente.cpf_cnpj && ` · ${orcamento.cliente.cpf_cnpj}`}
             </p>
@@ -120,7 +120,7 @@ export default async function OrcamentoDetalhePage({ params }: Props) {
           <span>Total</span>
           <span>{formatBRL(total)}</span>
         </div>
-        <div className="flex justify-between text-gray-400 text-xs border-t border-gray-100 pt-2 mt-1">
+        <div className="flex justify-between text-gray-600 text-xs border-t border-gray-100 pt-2 mt-1">
           <span>Válido até</span>
           <span>{validadeFormatada} ({validaDias} dias)</span>
         </div>

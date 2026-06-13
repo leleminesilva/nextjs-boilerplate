@@ -47,7 +47,7 @@ export function MovimentacaoForm({ produtos, defaultProdutoId }: MovimentacaoFor
           ))}
         </select>
         {produtoSelecionado && (
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-600 mt-1">
             Estoque atual: <strong>{Number(produtoSelecionado.estoque_atual).toLocaleString('pt-BR')} {produtoSelecionado.unidade}</strong>
           </p>
         )}
@@ -67,14 +67,14 @@ export function MovimentacaoForm({ produtos, defaultProdutoId }: MovimentacaoFor
             </label>
           ))}
         </div>
-        <p className="text-xs text-gray-500 mt-2">{TIPO_DESC[tipo]}</p>
+        <p className="text-xs text-gray-600 mt-2">{TIPO_DESC[tipo]}</p>
       </div>
 
       {/* Quantidade */}
       <div>
         <label htmlFor="quantidade" className="block text-sm font-medium text-gray-700 mb-1">
           {tipo === 'ajuste' ? 'Novo valor do estoque' : 'Quantidade'}
-          {produtoSelecionado && <span className="text-gray-400 ml-1">({produtoSelecionado.unidade})</span>}
+          {produtoSelecionado && <span className="text-gray-600 ml-1">({produtoSelecionado.unidade})</span>}
           <span className="text-red-500 ml-1">*</span>
         </label>
         <input id="quantidade" name="quantidade" type="number" min="0.01" step="0.01" required

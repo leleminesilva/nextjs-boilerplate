@@ -80,7 +80,7 @@ function ItemRow({
       <div className="flex items-start gap-3">
         {produtos.length > 0 && (
           <div className="flex-1 min-w-0">
-            <label className="block text-xs font-medium text-gray-500 mb-1">Produto do catálogo</label>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Produto do catálogo</label>
             <select
               value={item.produto_orcamento_id ?? ''}
               onChange={(e) => handleProdutoChange(e.target.value)}
@@ -98,7 +98,7 @@ function ItemRow({
         <button
           type="button"
           onClick={onRemove}
-          className="mt-5 p-1.5 rounded-lg text-gray-300 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0"
+          className="mt-5 p-1.5 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0"
           title="Remover item"
         >
           <Trash2 size={15} />
@@ -107,7 +107,7 @@ function ItemRow({
 
       {/* Linha 2: descrição */}
       <div>
-        <label className="block text-xs font-medium text-gray-500 mb-1">Descrição</label>
+        <label className="block text-xs font-medium text-gray-700 mb-1">Descrição</label>
         <input
           type="text"
           value={item.descricao}
@@ -121,7 +121,7 @@ function ItemRow({
       {/* Linha 3: dimensões + qtd + valor */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1">Largura (m)</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Largura (m)</label>
           <input
             type="number"
             min="0"
@@ -133,7 +133,7 @@ function ItemRow({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1">Altura (m)</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Altura (m)</label>
           <input
             type="number"
             min="0"
@@ -145,7 +145,7 @@ function ItemRow({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1">Qtd</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Qtd</label>
           <input
             type="number"
             min="0.01"
@@ -156,7 +156,7 @@ function ItemRow({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1">
+          <label className="block text-xs font-medium text-gray-700 mb-1">
             {hasDims ? 'Valor unit. (calculado)' : 'Valor unitário (R$)'}
           </label>
           <input
@@ -168,7 +168,7 @@ function ItemRow({
             onChange={(e) => onChange({ ...item, valor_unitario: parseFloat(e.target.value) || 0 })}
             className={`w-full rounded-lg border px-3 py-1.5 text-sm text-right focus:outline-none focus:ring-2 focus:ring-blue-500 ${
               hasDims && item.valor_m2 !== null
-                ? 'bg-gray-50 border-gray-200 text-gray-500'
+                ? 'bg-gray-50 border-gray-200 text-gray-600'
                 : 'border-gray-300'
             }`}
           />
@@ -176,7 +176,7 @@ function ItemRow({
       </div>
 
       {/* Linha 4: resumo área + total */}
-      <div className="flex items-center justify-between text-xs text-gray-500 pt-1">
+      <div className="flex items-center justify-between text-xs text-gray-600 pt-1">
         <span>
           {item.area !== null
             ? `Área: ${item.area.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} m²`
@@ -312,7 +312,7 @@ export function OrcamentoForm({ clientes, orcamento, produtosOrcamento = [] }: O
         {items.length === 0 ? (
           <div
             onClick={addItem}
-            className="rounded-xl border-2 border-dashed border-gray-200 py-10 text-center text-sm text-gray-400 hover:text-blue-600 hover:border-blue-300 cursor-pointer transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-200 py-10 text-center text-sm text-gray-600 hover:text-blue-600 hover:border-blue-300 cursor-pointer transition-colors"
           >
             Clique para adicionar o primeiro item
           </div>
@@ -427,7 +427,7 @@ export function OrcamentoForm({ clientes, orcamento, produtosOrcamento = [] }: O
             onChange={(e) => setValidadeDias(parseInt(e.target.value) || 15)}
             className="w-24 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <span className="text-sm text-gray-500">dias</span>
+          <span className="text-sm text-gray-600">dias</span>
         </div>
       </div>
 

@@ -36,6 +36,13 @@ export async function signIn(email: string, password: string): Promise<SignInRes
     return { profile: null, error: 'Sua conta está inativa. Contate o administrador.' }
   }
 
+  // Record last access (fire-and-forget, non-blocking)
+  supabase
+    .from('usuarios')
+    .update({ ultimo_acesso: new Date().toISOString() })
+    .eq('id', authData.user.id)
+    .then(() => {})
+
   return { profile, error: null }
 }
 

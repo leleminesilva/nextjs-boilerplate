@@ -184,6 +184,26 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   footerAssinaturaLabel: { color: '#6b7280', fontSize: 8 },
+
+  // Aviso legal
+  avisoLegal: {
+    marginTop: 18,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#f3f4f6',
+  },
+  avisoTitulo: {
+    fontSize: 7,
+    fontFamily: 'Helvetica-Bold',
+    color: '#6b7280',
+    marginBottom: 4,
+    letterSpacing: 0.5,
+  },
+  avisoTexto: {
+    fontSize: 7,
+    color: '#9ca3af',
+    lineHeight: 1.5,
+  },
 })
 
 // ── Helpers ──────────────────────────────────────────────────
@@ -263,7 +283,7 @@ export function OrcamentoPDF({ data }: { data: OrcamentoPDFData }) {
           </View>
 
           <View style={styles.docBloco}>
-            <Text style={styles.docTitulo}>ORCAMENTO</Text>
+            <Text style={styles.docTitulo}>ORÇAMENTO</Text>
             <Text style={styles.docNumero}>#{orcamento.numero}</Text>
             <Text style={styles.docData}>
               Emitido em {fmtData(orcamento.created_at)}
@@ -291,11 +311,11 @@ export function OrcamentoPDF({ data }: { data: OrcamentoPDFData }) {
 
         {/* ── Itens ──────────────────────────────────── */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Itens do Orcamento</Text>
+          <Text style={styles.sectionTitle}>Itens do Orçamento</Text>
 
           {/* Cabeçalho da tabela */}
           <View style={styles.tableHeader}>
-            <Text style={[styles.tableHeaderText, { flex: 1 }]}>Descricao / Produto</Text>
+            <Text style={[styles.tableHeaderText, { flex: 1 }]}>Descrição / Produto</Text>
             <Text style={[styles.tableHeaderText, { width: 55, textAlign: 'right' }]}>Qtd</Text>
             <Text style={[styles.tableHeaderText, { width: 70, textAlign: 'right' }]}>Total</Text>
           </View>
@@ -346,7 +366,7 @@ export function OrcamentoPDF({ data }: { data: OrcamentoPDFData }) {
           </View>
           {instalacao > 0 && (
             <View style={styles.resumoRow}>
-              <Text style={styles.resumoLabel}>Instalacao</Text>
+              <Text style={styles.resumoLabel}>Instalação</Text>
               <Text style={styles.resumoValor}>{brl(instalacao)}</Text>
             </View>
           )}
@@ -371,7 +391,7 @@ export function OrcamentoPDF({ data }: { data: OrcamentoPDFData }) {
         {/* ── Observações ────────────────────────────── */}
         {orcamento.observacoes && (
           <View style={[styles.section, { marginTop: 20 }]}>
-            <Text style={styles.sectionTitle}>Observacoes</Text>
+            <Text style={styles.sectionTitle}>Observações</Text>
             <Text style={styles.obsTexto}>{orcamento.observacoes}</Text>
           </View>
         )}
@@ -383,7 +403,7 @@ export function OrcamentoPDF({ data }: { data: OrcamentoPDFData }) {
               Validade: {fmtData(new Date(new Date(orcamento.created_at).getTime() + orcamento.validade_dias * 864e5).toISOString())}
             </Text>
             <Text style={[styles.footerValidade, { marginTop: 2 }]}>
-              Valido por {orcamento.validade_dias} dias a partir da emissao.
+              Válido por {orcamento.validade_dias} dias a partir da emissão.
             </Text>
           </View>
           <View style={styles.footerAssinatura}>
@@ -392,6 +412,14 @@ export function OrcamentoPDF({ data }: { data: OrcamentoPDFData }) {
               Assinatura do cliente
             </Text>
           </View>
+        </View>
+
+        {/* ── Aviso Legal ─────────────────────────────── */}
+        <View style={styles.avisoLegal}>
+          <Text style={styles.avisoTitulo}>IMPORTANTE:</Text>
+          <Text style={styles.avisoTexto}>
+            {'Qualquer pagamento realizado referente a este orçamento, seja entrada, sinal, valor parcial, metade do valor total ou pagamento parcelado, será considerado como aceite formal da proposta comercial e terá a mesma validade jurídica da assinatura do cliente.\n\nAo efetuar qualquer pagamento, o cliente declara estar ciente e de acordo com todos os itens, medidas, materiais, valores, prazos e condições descritas neste orçamento.'}
+          </Text>
         </View>
 
       </Page>

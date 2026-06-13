@@ -22,7 +22,7 @@ export function EventoOS({ instalacao, compact }: Props) {
         href={`/os/${osId}`}
         className="block truncate text-xs px-1 py-0.5 rounded hover:bg-gray-100 transition-colors"
       >
-        <span className="font-mono text-gray-500">#{String(numeroOS).padStart(6, '0')}</span>{' '}
+        <span className="font-mono text-gray-600">#{String(numeroOS).padStart(6, '0')}</span>{' '}
         <span className="font-medium text-gray-800 truncate">{clienteNome}</span>
         {atrasada && (
           <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1 py-0.5 text-xs font-semibold text-red-700">
@@ -41,7 +41,7 @@ export function EventoOS({ instalacao, compact }: Props) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-xs text-gray-500">
+            <span className="font-mono text-xs text-gray-600">
               #{String(numeroOS).padStart(6, '0')}
             </span>
             {atrasada && (
@@ -51,9 +51,9 @@ export function EventoOS({ instalacao, compact }: Props) {
             )}
           </div>
           <p className="font-medium text-gray-900 text-sm mt-0.5 truncate">{clienteNome}</p>
-          <p className="text-xs text-gray-500 mt-0.5">{horario}</p>
+          <p className="text-xs text-gray-600 mt-0.5">{horario}</p>
           {instalacao.enderecoResumido && (
-            <p className="text-xs text-gray-400 mt-0.5 truncate">{instalacao.enderecoResumido}</p>
+            <p className="text-xs text-gray-600 mt-0.5 truncate">{instalacao.enderecoResumido}</p>
           )}
         </div>
         <OSStatusBadge status={status} size="sm" />

@@ -17,8 +17,8 @@ export function EquipeList({ equipes }: Props) {
   if (equipes.length === 0) {
     return (
       <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-        <p className="text-sm text-gray-500">Nenhuma equipe cadastrada.</p>
-        <p className="text-xs text-gray-400 mt-1">
+        <p className="text-sm text-gray-600">Nenhuma equipe cadastrada.</p>
+        <p className="text-xs text-gray-600 mt-1">
           Crie equipes para organizar suas instalações.
         </p>
       </div>
@@ -57,7 +57,7 @@ export function EquipeList({ equipes }: Props) {
                     className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
                       eq.ativo
                         ? 'bg-green-50 text-green-700'
-                        : 'bg-gray-100 text-gray-400'
+                        : 'bg-gray-100 text-gray-600'
                     }`}
                   >
                     {eq.ativo ? 'Ativa' : 'Inativa'}
@@ -73,7 +73,7 @@ export function EquipeList({ equipes }: Props) {
                   <button
                     onClick={() => handleToggle(eq.id, eq.ativo)}
                     disabled={isPending}
-                    className="text-xs text-gray-500 hover:text-gray-700 disabled:opacity-40 transition-colors"
+                    className="text-xs text-gray-600 hover:text-gray-800 disabled:opacity-40 transition-colors"
                   >
                     {eq.ativo ? 'Desativar' : 'Ativar'}
                   </button>

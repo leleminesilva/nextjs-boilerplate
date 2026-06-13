@@ -39,7 +39,7 @@ export default async function PedidoFabricaDetalhePage({ params }: Props) {
       <div>
         <Link
           href="/pedidos-fabrica"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-4"
+          className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800 transition-colors mb-4"
         >
           <ChevronLeft size={16} />
           Voltar para pedidos
@@ -49,7 +49,7 @@ export default async function PedidoFabricaDetalhePage({ params }: Props) {
             <h1 className="text-2xl font-bold text-gray-900">
               Pedido <span className="font-mono">#{String(pedido.numero).padStart(6, '0')}</span>
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-600 mt-1">
               OS vinculada:{' '}
               <Link href={`/os/${pedido.ordem_servico_id}`} className="text-blue-600 hover:underline">
                 abrir OS
@@ -64,7 +64,7 @@ export default async function PedidoFabricaDetalhePage({ params }: Props) {
 
       {/* Fornecedor */}
       <div className="bg-white rounded-xl border border-gray-200 p-5">
-        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Fornecedor</h2>
+        <h2 className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-3">Fornecedor</h2>
         <p className="font-semibold text-gray-900 text-lg">{pedido.fornecedor}</p>
       </div>
 
@@ -77,7 +77,7 @@ export default async function PedidoFabricaDetalhePage({ params }: Props) {
           <BotaoPDFPedido pedidoId={id} />
         </div>
         {pedido.itens.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-gray-400">Nenhum item neste pedido.</p>
+          <p className="px-5 py-8 text-center text-sm text-gray-600">Nenhum item neste pedido.</p>
         ) : (
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
@@ -95,7 +95,7 @@ export default async function PedidoFabricaDetalhePage({ params }: Props) {
                   <td className="px-4 py-2 text-gray-900">
                     {item.descricao}
                     {item.observacoes && (
-                      <span className="block text-xs text-gray-400 mt-0.5">{item.observacoes}</span>
+                      <span className="block text-xs text-gray-600 mt-0.5">{item.observacoes}</span>
                     )}
                   </td>
                   <td className="px-4 py-2 text-right text-gray-600">{fmtNum(item.largura)}</td>
@@ -124,14 +124,14 @@ export default async function PedidoFabricaDetalhePage({ params }: Props) {
 
       {/* Histórico */}
       <div className="bg-gray-50 rounded-xl border border-gray-200 p-5">
-        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">Histórico</h2>
+        <h2 className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-4">Histórico</h2>
         <dl className="space-y-2 text-sm">
           <div className="flex gap-3">
-            <dt className="text-gray-500 w-36 shrink-0">Criado em:</dt>
+            <dt className="text-gray-600 w-36 shrink-0">Criado em:</dt>
             <dd className="text-gray-900">{fmtDataHora(pedido.created_at)}</dd>
           </div>
           <div className="flex gap-3">
-            <dt className="text-gray-500 w-36 shrink-0">Atualizado em:</dt>
+            <dt className="text-gray-600 w-36 shrink-0">Atualizado em:</dt>
             <dd className="text-gray-900">{fmtDataHora(pedido.updated_at)}</dd>
           </div>
         </dl>

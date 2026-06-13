@@ -51,12 +51,12 @@ export function ProdutoOrcamentoList({
           placeholder="Buscar produto…"
           defaultValue={search}
           onChange={(e) => updateParam('search', e.target.value)}
-          className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <select
           defaultValue={ativo === undefined ? '' : String(ativo)}
           onChange={(e) => updateParam('ativo', e.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="">Todos</option>
           <option value="true">Ativos</option>
@@ -73,7 +73,7 @@ export function ProdutoOrcamentoList({
 
       {produtos.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-white py-16 text-center">
-          <p className="text-sm text-gray-500">Nenhum produto encontrado.</p>
+          <p className="text-sm text-gray-600">Nenhum produto encontrado.</p>
         </div>
       ) : (
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
@@ -93,7 +93,7 @@ export function ProdutoOrcamentoList({
                   <td className="px-4 py-3">
                     <span className="font-medium text-gray-900">{p.nome}</span>
                     {p.descricao && (
-                      <div className="text-xs text-gray-400 mt-0.5">{p.descricao}</div>
+                      <div className="text-xs text-gray-600 mt-0.5">{p.descricao}</div>
                     )}
                   </td>
                   <td className="px-4 py-3 text-right font-medium text-gray-900">
@@ -106,7 +106,7 @@ export function ProdutoOrcamentoList({
                     <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                       p.ativo
                         ? 'bg-green-50 text-green-700'
-                        : 'bg-gray-100 text-gray-500'
+                        : 'bg-gray-100 text-gray-700'
                     }`}>
                       {p.ativo ? 'Ativo' : 'Inativo'}
                     </span>

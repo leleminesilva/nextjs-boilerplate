@@ -55,7 +55,7 @@ function formatHora(iso: string) {
 
 function SectionHeader({ label }: { label: string }) {
   return (
-    <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+    <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3">
       {label}
     </h2>
   )
@@ -84,7 +84,7 @@ export default async function DashboardPage() {
     <div className="p-8 space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-sm text-gray-500 mt-1 capitalize">{dataFormatada}</p>
+        <p className="text-sm text-gray-600 mt-1 capitalize">{dataFormatada}</p>
       </div>
 
       {/* Pendências */}
@@ -243,7 +243,7 @@ async function AgendaSection() {
 
       {dados.compromissos.length === 0 ? (
         <div className="py-10 text-center">
-          <p className="text-sm text-gray-400">Nenhum compromisso agendado para hoje.</p>
+          <p className="text-sm text-gray-600">Nenhum compromisso agendado para hoje.</p>
         </div>
       ) : (
         <table className="w-full text-sm">
@@ -262,7 +262,7 @@ async function AgendaSection() {
                   {formatHora(c.data_hora)}
                 </td>
                 <td className="px-4 py-3 font-medium text-gray-900">{c.titulo}</td>
-                <td className="px-4 py-3 text-gray-500 hidden sm:table-cell">
+                <td className="px-4 py-3 text-gray-600 hidden sm:table-cell">
                   {c.cliente?.nome ?? '—'}
                 </td>
                 <td className="px-4 py-3">
