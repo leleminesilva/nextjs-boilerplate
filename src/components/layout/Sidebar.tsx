@@ -23,6 +23,7 @@ import {
   ScrollText,
   ChevronDown,
   Timer,
+  CalendarClock,
 } from 'lucide-react'
 import { useProfile, signOut } from '@/features/auth'
 import { NAV_ITEMS } from './nav-items'
@@ -47,6 +48,7 @@ const ICONS = {
   Hash,
   ScrollText,
   Timer,
+  CalendarClock,
 } as const
 
 export function Sidebar({

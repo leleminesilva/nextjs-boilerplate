@@ -8,6 +8,7 @@ import {
   Hash,
   Bell,
   ScrollText,
+  CalendarClock,
 } from 'lucide-react'
 import { CONFIG_SUB_ITEMS } from '@/features/configuracoes/types'
 
@@ -20,6 +21,7 @@ const ICONS = {
   Hash,
   Bell,
   ScrollText,
+  CalendarClock,
 } as const
 
 export default function ConfiguracoesPage() {
