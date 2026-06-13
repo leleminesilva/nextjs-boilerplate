@@ -32,15 +32,15 @@ export default async function MeuPontoPage() {
             label: 'Dashboard RH',
             desc: 'Visão em tempo real da equipe',
             href: '/ponto/dashboard',
-            icon: <LayoutDashboard size={20} className="text-blue-600" />,
-            bg: 'bg-blue-50 border-blue-200 hover:bg-blue-100',
+            icon: <LayoutDashboard size={20} className="text-blue-500" />,
+            bg: 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/40',
           },
           {
             label: 'Relatórios',
             desc: 'Espelho de ponto e exportações',
             href: '/ponto/relatorios',
-            icon: <FileBarChart2 size={20} className="text-violet-600" />,
-            bg: 'bg-violet-50 border-violet-200 hover:bg-violet-100',
+            icon: <FileBarChart2 size={20} className="text-violet-500" />,
+            bg: 'bg-violet-50 dark:bg-violet-950/40 border-violet-200 dark:border-violet-800 hover:bg-violet-100 dark:hover:bg-violet-900/40',
           },
         ]
       : []),
@@ -48,8 +48,8 @@ export default async function MeuPontoPage() {
       label: 'Banco de Horas',
       desc: 'Meu histórico e saldo acumulado',
       href: '/ponto/historico',
-      icon: <Wallet size={20} className="text-emerald-600" />,
-      bg: 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100',
+      icon: <Wallet size={20} className="text-emerald-500" />,
+      bg: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40',
     },
   ]
 
@@ -63,8 +63,8 @@ export default async function MeuPontoPage() {
       />
 
       {/* Acesso rápido */}
-      <div className="rounded-xl border border-gray-200 bg-white px-5 py-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+      <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-5 py-4">
+        <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
           Acesso Rápido
         </p>
         <div className="grid grid-cols-1 gap-2">
@@ -76,8 +76,8 @@ export default async function MeuPontoPage() {
             >
               <div className="shrink-0">{a.icon}</div>
               <div>
-                <p className="text-sm font-medium text-gray-900">{a.label}</p>
-                <p className="text-xs text-gray-500">{a.desc}</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-gray-100">{a.label}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{a.desc}</p>
               </div>
             </Link>
           ))}
